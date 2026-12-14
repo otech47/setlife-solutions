@@ -102,7 +102,7 @@ function drawPrint(layers, goal) {
                     'stroke-width': 4.7 - n * .16,
                 })
             }
-        } else {
+        } else if (goal === 2) {
             for (let n = 0; n < 15; n++) {
                 const size = 285 - 17 * n
                 make('rect', {
@@ -114,6 +114,18 @@ function drawPrint(layers, goal) {
                     transform: 'rotate(' + (pass * 30 + n * 2) + ' 305 235)',
                     stroke: 'currentColor',
                     'stroke-width': 6.4,
+                })
+            }
+        } else {
+            for (let n = 0; n < 17; n++) {
+                make('ellipse', {
+                    cx: 305,
+                    cy: 235,
+                    rx: 227 - 7 * n,
+                    ry: 89 - 4 * n,
+                    transform: 'rotate(' + (pass * 60) + ' 305 235)',
+                    stroke: 'currentColor',
+                    'stroke-width': 2.6,
                 })
             }
         }

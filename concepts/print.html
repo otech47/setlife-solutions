@@ -27,11 +27,12 @@
     </header>
     <main>
         <section class="wrap pick" id="start">
-            <h1>What software <span>do you need?</span></h1>
+            <h1>What do you need <span>software for?</span></h1>
             <div class="choices" role="group" aria-label="Choose a project goal">
-                <button aria-pressed="true">A new product</button>
-                <button aria-pressed="false">An upgrade</button>
-                <button aria-pressed="false">A plan</button>
+                <button aria-pressed="true" aria-controls="goal-paperwork">Reduce paperwork</button>
+                <button aria-pressed="false" aria-controls="goal-public-service">Put a public service online</button>
+                <button aria-pressed="false" aria-controls="goal-upgrade">Upgrade a system</button>
+                <button aria-pressed="false" aria-controls="goal-product">Launch a product</button>
             </div>
             <div class="press">
                 <div class="sheet" aria-hidden="true">
@@ -53,10 +54,30 @@
                     </svg>
                 </div>
                 <div class="recommendation" aria-live="polite" aria-atomic="true">
-                    <h2>Start with one task.</h2>
-                    <p>Choose the first thing a customer should be able to do. We’ll design and build that part of your software so you can test it early.</p>
-                    <p>For CareerScore, we built a way for students to track job applications and for schools to follow their progress.</p>
-                    <a class="link" href="https://www.setlife.solutions/projects/9">See CareerScore</a>
+                    <div id="goal-paperwork">
+                        <h2>Enter it once.</h2>
+                        <p>Still copying requests from email into a spreadsheet? We’ll build a form that sends each request to the right person and tracks it through approval.</p>
+                        <p>For CareerScore, we built a tracker where students log job applications and school advisors follow their progress.</p>
+                        <a class="link" href="https://www.setlife.solutions/projects/9">See CareerScore</a>
+                    </div>
+                    <div id="goal-public-service" hidden>
+                        <h2>Book a visit online.</h2>
+                        <p>Does your office take appointments by phone? We can build a booking page where residents pick an open time and staff manage the schedule.</p>
+                        <p>For Angling Lines, we rebuilt a booking system so travelers could check dates and reserve a trip from a phone.</p>
+                        <a class="link" href="https://www.setlife.solutions/projects/11">See Angling Lines</a>
+                    </div>
+                    <div id="goal-upgrade" hidden>
+                        <h2>Fix the slowest step.</h2>
+                        <p>Show us where people get stuck in your software. We’ll design a shorter path and test it with your staff before changing the live system.</p>
+                        <p>For WorkSTEPS, we built and tested a new interface for employment testing and rewrote two older codebases.</p>
+                        <a class="link" href="https://www.setlife.solutions/projects/8">See WorkSTEPS</a>
+                    </div>
+                    <div id="goal-product" hidden>
+                        <h2>Start with one task.</h2>
+                        <p>Choose the first thing a customer needs to do. We’ll build that part of your product so customers can try it and tell you what’s missing.</p>
+                        <p>For Compass Mining, we built the first version of its platform and documented the software as its engineering team grew.</p>
+                        <a class="link" href="https://www.setlife.solutions/projects/7">See Compass Mining</a>
+                    </div>
                 </div>
             </div>
         </section>
@@ -65,16 +86,16 @@
                 <h2>From first meeting<br>to first release.</h2>
                 <div>
                     <h3>Consulting and planning</h3>
-                    <p>Talk through the problem with an engineer. We’ll work out what’s feasible and give you a scope and estimate.</p>
+                    <p>Bring a sample form or a project brief. We’ll define what the first release should do, how your team will test it and what we expect it to cost. <a href="https://www.setlife.solutions/projects/10">See how we planned Guatt’s banking app.</a></p>
                     <h3>Design and development</h3>
-                    <p>Try a prototype. Our team builds and tests the application, manages the release and reviews progress with you each week.</p>
+                    <p>Your staff can try one complete task early. Each week you’ll review the work with the engineers and decide what to change.</p>
                     <h3>Launch and maintenance</h3>
                     <p>We deploy the software and show your team how to run it. We can stay on to monitor it, fix bugs and add features.</p>
                 </div>
             </div>
         </section>
         <section class="wrap contact">
-            <h2>What’s on your list?</h2>
+            <h2>Tell us about your project.</h2>
             <a class="action" href="https://www.setlife.solutions/consultation">Talk to an engineer</a>
         </section>
     </main>
