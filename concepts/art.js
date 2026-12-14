@@ -138,3 +138,51 @@ function drawPrint(layers, goal) {
         }
     })
 }
+
+function rotatingMark(canvas) {
+    const motion = matchMedia('(prefers-reduced-motion: no-preference)')
+    let degrees = 0
+    let start
+    let frame
+
+    function drawMark(offset = 0) {
+        paintMark(canvas, degrees, offset)
+    }
+
+    function rotate(value) {
+        cancelAnimationFrame(frame)
+        degrees = Math.max(-180, Math.min(180, Math.round(value)))
+        canvas.setAttribute('aria-valuenow', degrees)
+        canvas.setAttribute('aria-valuetext', degrees + ' degrees')
+        drawMark()
+    }
+    canvas.addEventListener('pointerdown', event => {
+        if (!event.isPrimary) return
+        canvas.setPointerCapture(event.pointerId)
+        start = [event.clientX, degrees]
+    })
+    canvas.addEventListener('pointermove', event => {
+        if (!start || !canvas.hasPointerCapture(event.pointerId)) return
+        rotate(start[1] + (event.clientX - start[0]) * 330 / canvas.clientWidth)
+    })
+    canvas.addEventListener('lostpointercapture', () => { start = null })
+    canvas.addEventListener('keydown', event => {
+        const dest = { ArrowLeft: degrees - 10, ArrowRight: degrees + 10, ArrowUp: degrees + 10, ArrowDown: degrees - 10, Home: -180, End: 180 }
+        if (Object.hasOwn(dest, event.key)) {
+            event.preventDefault()
+            rotate(dest[event.key])
+        }
+    })
+    canvas.addEventListener('dblclick', () => rotate(0))
+    new ResizeObserver(() => drawMark()).observe(canvas)
+    if (motion.matches) {
+        const t0 = performance.now()
+        const enter = t => {
+            const progress = Math.min(1, Math.max(0, (t - t0) / 1100))
+            drawMark(-.75 * (1 - progress) ** 4)
+            if (progress < 1) frame = requestAnimationFrame(enter)
+        }
+        frame = requestAnimationFrame(enter)
+    }
+    return { draw: drawMark }
+}
