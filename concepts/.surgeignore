@@ -1,5 +1,5 @@
-*.webp.json
-**/*.webp.json
+*.json
+**/*.json
 *.surgeignore
 .DS_Store
 CNAME

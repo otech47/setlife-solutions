@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="theme-color" content="#f1f2f0">
+    <title>Custom software for public agencies and businesses | SetLife Solutions</title>
+    <link rel="icon" href="mark.svg" type="image/svg+xml">
+    <link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="base.css">
+    <link rel="stylesheet" href="catalog.css">
+    <link rel="stylesheet" href="home.css">
+    <script defer src="art.js"></script>
+    <script defer src="home.js"></script>
+</head>
+<body>
+    <a href="#opening" class="skip">Skip to homepage</a>
+    <aside id="studio" aria-label="Compare homepage directions" hidden>
+        <div class="wrap">
+            <div class="desk">
+                <a class="brand" href="./">SetLife</a>
+                <button type="button" id="copy-link">Copy link</button>
+                <a class="link" id="view" href="home.html">View page</a>
+            </div>
+            <div class="switches">
+                <div>
+                    <div class="pick-label"><span id="lead-label">Lead with</span><a href="#notes">Why this choice?</a></div>
+                    <div role="group" aria-labelledby="lead-label" id="leads">
+                        <button data-choice="speed" aria-pressed="true">Speed</button>
+                        <button data-choice="service" aria-pressed="false">Public service</button>
+                        <button data-choice="work" aria-pressed="false">Past work</button>
+                    </div>
+                </div>
+                <div>
+                    <span id="method-label">Where to mention “agentic engineering”</span>
+                    <div role="group" aria-labelledby="method-label" id="methods">
+                        <button data-choice="off" aria-pressed="false">Omit it</button>
+                        <button data-choice="process" aria-pressed="true">In the process</button>
+                        <button data-choice="front" aria-pressed="false">Up front</button>
+                    </div>
+                </div>
+            </div>
+            <p id="copy-feedback" role="status" hidden></p>
+        </div>
+    </aside>
+    <header class="wrap" id="top">
+        <a class="brand" href="#top">SetLife Solutions</a>
+        <nav aria-label="Main">
+            <a href="#plan">Project planner</a>
+            <a href="#work">Our work</a>
+            <a href="#approach">Services</a>
+        </nav>
+        <a class="action" href="#inquiry">Get in touch</a>
+    </header>
+    <main id="opening">
+        <section class="intro wrap">
+            <div class="stage">
+                <div class="copy" aria-live="polite" aria-atomic="true">
+                    <h1>Working software,<br>sooner<span>.</span></h1>
+                    <p>We build custom software for public agencies and businesses. Give us one task your team does by hand. We’ll build a first version your staff can try.</p>
+                    <a class="link" href="#plan">Plan a project</a>
+                </div>
+                <div class="object" id="symbol">
+                    <canvas width="620" height="525" tabindex="0" role="slider" aria-label="Rotate the SetLife symbol" aria-valuemin="-180" aria-valuemax="180" aria-valuenow="0"></canvas>
+                    <div class="rotate" aria-hidden="true">
+                        <svg viewBox="0 0 32 18" fill="none" stroke="currentColor" stroke-width="1.6">
+                            <path d="M15 15C8 15 2 12.5 2 9S8 3 16 3s14 2.4 14 6c0 2.5-3.7 4.6-8.5 5.4M11 11l4 4-4 3"/>
+                        </svg>Drag to rotate
+                    </div>
+                </div>
+                <div class="object" id="permit" hidden>
+                    <button class="permit-stack" type="button">
+                        <span class="ticket">
+                            <span class="sample">Sample permit</span>
+                            <strong>№ 042</strong>
+                            <span class="progress"><i></i><i></i><i></i></span>
+                            <span class="stamp">In review</span>
+                        </span>
+                        <span class="sr">Show next step</span>
+                    </button>
+                    <span class="rotate">Tap for next step</span>
+                    <span class="sr" role="status">Sample permit 042 is in review.</span>
+                </div>
+                <div class="object" id="volumes" aria-hidden="true" hidden></div>
+            </div>
+        </section>
+        <aside class="reason" id="notes" aria-label="Design rationale" hidden>
+            <div class="wrap">
+                <div class="judgment" aria-live="polite">
+                    <div>
+                        <h2 id="angle"></h2>
+                        <p id="tradeoff"></p>
+                    </div>
+                    <div>
+                        <h2 id="placement"></h2>
+                        <p id="effect"></p>
+                        <blockquote id="phrase" hidden></blockquote>
+                    </div>
+                </div>
+                <details>
+                    <summary>What public buyers look for</summary>
+                    <div class="readings">
+                        <p>For a public audience, try <button id="suggestion">Public service + In the process</button>. A resident’s question shows the purpose of the software. The delivery section explains who checks the work.</p>
+                        <p><a href="https://playbook.cio.gov/#play4">U.S. Digital Services Playbook</a> encourages early releases that people can test. A weekly review makes the promise of speed concrete.</p>
+                        <p><a href="https://www.gov.uk/service-manual/service-standard/point-2-solve-a-whole-problem">UK Service Standard</a> asks teams to consider the whole task. A resident needs to know the decision as well as submit a form.</p>
+                        <p><a href="https://www.nashville.gov/sites/default/files/2026-02/1027664__Nashville.gov_Website_Re-design_User_Engagement_and_Deployment.pdf?ct=1770926013#page=2">Nashville’s website evaluation</a> gave 35 of 100 first-round points to the approach, 35 to qualifications and experience, and 30 to similar projects. Show the work and explain who did what.</p>
+                        <p><a href="https://designsystem.digital.gov/design-principles/#earn-trust">U.S. Web Design System</a> recommends plain language and clear next steps. If you name a new method, explain it where readers can see who takes responsibility.</p>
+                        <p>These sources describe priorities for particular public services and purchases. Only testing with buyers can tell us which opening gets more qualified inquiries.</p>
+                    </div>
+                </details>
+                <a class="return" href="#studio">Change the opening or wording</a>
+            </div>
+        </aside>
+        <section class="wrap planner" id="plan">
+            <h2>What do you need software for?</h2>
+            <div class="task-list" role="group" aria-label="Choose a project goal">
+                <button aria-controls="paperwork" aria-pressed="true">Reduce paperwork</button>
+                <button aria-controls="service" aria-pressed="false">Put a service online</button>
+                <button aria-controls="upgrade" aria-pressed="false">Upgrade a system</button>
+                <button aria-controls="product" aria-pressed="false">Launch a product</button>
+            </div>
+            <div class="task-result" aria-live="polite" aria-atomic="true">
+                <div id="paperwork">
+                    <div>
+                        <h3>Enter it once.</h3>
+                        <p>When staff copy requests from email to a spreadsheet, a form can send each request straight to the right reviewer.</p>
+                        <a href="https://www.setlife.solutions/projects/9" class="link">See CareerScore’s tracker</a>
+                    </div>
+                    <div><h4>First test</h4><p>Submit a sample request. Check that the reviewer can find it, ask for a correction and record a decision without retyping the details.</p></div>
+                </div>
+                <div id="service" hidden>
+                    <div>
+                        <h3>Check a permit online.</h3>
+                        <p>Give residents a way to see where their application stands. Staff update the record in the system they already use.</p>
+                        <a href="https://www.setlife.solutions/projects/11" class="link">Explore a self-service booking project</a>
+                    </div>
+                    <div><h4>First test</h4><p>Use a sample permit. Change its status at the service desk and check that the applicant can see the decision and next step on a phone.</p></div>
+                </div>
+                <div id="upgrade" hidden>
+                    <div>
+                        <h3>Replace one slow step.</h3>
+                        <p>Keep the current service running while your staff try a faster way to do one job. We’ll connect the new screen to the records it needs.</p>
+                        <a href="https://www.setlife.solutions/projects/8" class="link">See the WorkSTEPS upgrade</a>
+                    </div>
+                    <div><h4>First test</h4><p>Have staff complete the same task in both versions using sample records. Compare the results, time spent and errors before switching over.</p></div>
+                </div>
+                <div id="product" hidden>
+                    <div>
+                        <h3>Try the first sale.</h3>
+                        <p>Give an early customer a working way to choose a product and place an order. Learn where they need help before adding features.</p>
+                        <a href="https://www.setlife.solutions/projects/7" class="link">See the Compass launch</a>
+                    </div>
+                    <div><h4>First test</h4><p>Ask a customer to place a sample order unaided. Check that the confirmation makes sense and your team can fulfill the order.</p></div>
+                </div>
+            </div>
+            <a class="action" href="#inquiry">Discuss this project</a>
+        </section>
+        <section id="work" class="wrap projects">
+            <h2>Selected work<span>.</span></h2>
+            <article id="museum" class="case">
+                <div class="exhibit">
+                    <div class="folio" aria-hidden="true"></div>
+                    <div class="era-bar">
+                        <button type="button" aria-label="Previous era"><i class="arrow"></i></button>
+                        <span aria-live="polite" aria-atomic="true"><span class="caption">Era 1 of 6 · Chapter 1</span><span class="sr">1926 to 1939</span></span>
+                        <button type="button" aria-label="Next era"><i class="arrow"></i></button>
+                    </div>
+                </div>
+                <div class="case-copy">
+                    <h3>Write Stuff Books</h3>
+                    <p>We turned a company history into a digital museum. Readers can jump to a year, browse photographs and watch films. Editors can revise a passage or swap a photo from the page.</p>
+                    <dl><div><dt>Book chapters</dt><dd>10</dd></div><div><dt>Interactive eras</dt><dd>6</dd></div></dl>
+                    <a class="link" href="https://writestuffbooks.com/">Visit the publisher</a>
+                </div>
+            </article>
+            <article id="fedi" class="case">
+                <div class="exhibit">
+                    <div class="phones" data-active="1">
+                        <img loading="lazy" src="assets/space.webp" alt="The community overview in Fedi">
+                        <img loading="lazy" src="assets/chat.webp" alt="A payment inside a Fedi chat">
+                        <img loading="lazy" src="assets/wallet.webp" alt="The wallet and recent activity in Fedi">
+                    </div>
+                    <div role="group" class="phone-bar" aria-label="Fedi app screens">
+                        <button aria-pressed="false">Community</button>
+                        <button aria-pressed="true">Chat</button>
+                        <button aria-pressed="false">Wallet</button>
+                    </div>
+                </div>
+                <div class="case-copy">
+                    <h3>Fedi</h3>
+                    <p>Fedi brings messages and payments into one conversation. We helped build the steps for joining a community and getting chat to reconnect when someone returns to the app.</p>
+                    <p class="platforms"><strong>3 platforms</strong> iPhone, Android and <a href="https://app.fedi.xyz/">the web</a></p>
+                    <a class="link" href="https://www.fedi.xyz/">Explore Fedi</a>
+                </div>
+            </article>
+            <nav class="clients" aria-label="More clients">
+                <a href="https://www.setlife.solutions/projects/8"><img src="assets/Worksteps_logo.png" alt="WorkSTEPS"></a>
+                <a href="https://www.bolidt.com/en/bolidt-acquires-boteka-to-consolidate-leading-position-in-cruise-industry"><img src="assets/boteka-logo.png" alt="Boteka" class="boteka"></a>
+                <a href="https://www.bolidt.com/en"><img src="assets/bolidt.svg" alt="Bolidt" class="bolidt"></a>
+                <a href="https://www.setlife.solutions/projects/9"><img src="assets/CareerScore_logo.png" alt="CareerScore" class="white"></a>
+                <a href="https://www.setlife.solutions/projects/7"><img src="assets/Compass_logo.png" alt="Compass Mining" class="white"></a>
+                <a href="https://www.setlife.solutions/projects/11"><img src="assets/angling_logo.png" alt="Angling Lines" class="white"></a>
+            </nav>
+        </section>
+        <section id="approach" class="wrap index">
+            <h2>How we work</h2>
+            <div>
+                <details open>
+                    <summary>Planning and design</summary>
+                    <p>Show us where work slows down. We’ll map the steps with your staff, check which systems have to connect and estimate the cost of a first release.</p>
+                </details>
+                <details open id="engineering">
+                    <summary>Agentic engineering</summary>
+                    <p>Our engineers direct software agents to write code and run tests. An engineer reviews the changes and decides what to release. Your team tries the software and reviews progress with us each week.</p>
+                </details>
+                <details>
+                    <summary>Launch and support</summary>
+                    <p>We deploy and monitor the software, fix issues and document how it works. We can maintain it or help your own team take over.</p>
+                </details>
+            </div>
+        </section>
+        <section id="inquiry">
+            <div class="wrap">
+                <h2>Planning a public service<span>?</span></h2>
+                <div>
+                    <p>Tell us who needs the service and where they get stuck. We’ll use your brief to discuss a first test, the systems involved and what fits your budget.</p>
+                    <p>The form asks for contact details, a budget range, timing and goals. Select the public agency option if it applies. Leave out personal records.</p>
+                    <details class="brief">
+                        <summary>Example for the project goals field</summary>
+                        <blockquote id="example"></blockquote>
+                        <button type="button" id="copy-example">Copy example</button>
+                        <span role="status" id="brief-feedback"></span>
+                    </details>
+                    <a class="action" href="https://www.setlife.solutions/consultation">Request a consultation</a>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <nav class="wrap" aria-label="Company">
+            <a class="brand" href="#opening">SetLife Solutions</a>
+            <a href="https://www.setlife.solutions/projects">Full portfolio</a>
+            <a href="https://www.setlife.solutions/service-packages">Service packages</a>
+            <a href="https://www.setlife.solutions/contributor-inquiry">Join the team</a>
+            <a href="https://github.com/setlife-network">GitHub</a>
+        </nav>
+    </footer>
+    <nav class="compare" aria-label="Design previews">
+        <a href="./">All designs</a>
+        <a id="back" href="home.html?studio=1">Compare directions</a>
+    </nav>
+</body>
+</html>
