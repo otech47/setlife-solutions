@@ -1,21 +1,21 @@
 const stories = [
     {
-        opening: 'A fishing trip starts',
-        closing: 'with a booking.',
-        intro: 'We design and build custom software. For Angling Lines, we made it easier to find and book a fishing holiday in France from a phone.',
-        action: 'See the booking platform',
+        opening: 'Which students',
+        closing: 'need a call?',
+        intro: 'For CareerScore, we built software that helps school advisors see who found a job and who still needs help looking.',
+        action: 'See the application tracker',
         body: [
-            'Anglers choose a lake, look up available dates and book their trip. We redesigned those steps and rewrote the code behind the booking system.',
-            'Our engineers also ran the production system and supported the platform through more than two years of development.',
+            'Students track their job applications in one place. Advisors can follow each search, and schools can measure how many students find work.',
+            'Our engineers built the tracker, ran the service and maintained the software for more than three years.',
         ],
-        image: 'Angling_tile',
-        alt: 'Angling Lines lake listings on mobile',
-        id: 11,
+        image: 'CareerScore_tile',
+        alt: 'CareerScore job search dashboard on a laptop',
+        id: 9,
     },
     {
         opening: 'Safety starts',
         closing: 'before day one.',
-        intro: 'We build software for the people behind everyday decisions. For WorkSTEPS, we modernized the tools used to test whether someone can safely do a job.',
+        intro: 'For WorkSTEPS, we modernized the software employers use to test whether someone can safely do a job.',
         action: 'See the testing project',
         body: [
             'WorkSTEPS had a prototype for a new employment testing interface. Our engineers built and tested it, then rewrote two older codebases behind the product.',
@@ -26,17 +26,17 @@ const stories = [
         id: 8,
     },
     {
-        opening: 'After graduation,',
-        closing: 'the job search.',
-        intro: 'We design and build custom software. For CareerScore, we helped schools follow their students’ job searches from application to offer.',
-        action: 'See the application tracker',
+        opening: 'A fishing trip starts',
+        closing: 'with a booking.',
+        intro: 'For Angling Lines, we made it easier to find and book a fishing holiday in France from a phone.',
+        action: 'See the booking platform',
         body: [
-            'Career advisors need to know where each student stands. We built a job application tracker that schools could use to measure placements and see who still needed support.',
-            'Our team led development, managed the production system and maintained the product for more than three years.',
+            'Anglers choose a lake, look up available dates and book their trip. We redesigned those steps and rewrote the code behind the booking system.',
+            'Our engineers also ran the production system and supported the platform through more than two years of development.',
         ],
-        image: 'CareerScore_tile',
-        alt: 'CareerScore job search dashboard on a laptop',
-        id: 9,
+        image: 'Angling_tile',
+        alt: 'Angling Lines lake listings on mobile',
+        id: 11,
     },
 ]
 

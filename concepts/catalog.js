@@ -2,19 +2,14 @@ const projects = [
     {
         name: 'Working software,',
         line: 'sooner',
-        copy: 'Our engineers build the most useful part of your product first. Try it with your team and decide what comes next.',
+        copy: document.querySelector('.copy p').textContent,
     },
     {
         name: 'WorkSTEPS',
         line: 'Employment testing',
-        copy: 'We rewrote two aging codebases, tested a new interface for employment assessments and managed the production systems.',
+        copy: 'Over three years, we modernized the software staff use to assess whether someone can safely do a job. We also ran the system.',
         id: 8,
-    },
-    {
-        name: 'Compass Mining',
-        line: 'Bitcoin mining',
-        copy: 'We built the first release of the mining platform. As Compass hired engineers, we documented the system and reviewed their code.',
-        id: 7,
+        large: true,
     },
     {
         name: 'CareerScore',
@@ -27,6 +22,13 @@ const projects = [
         line: 'Travel booking',
         copy: 'We rebuilt the booking system for fishing holidays in France and updated the interface so anglers could plan trips on a phone.',
         id: 11,
+        large: true,
+    },
+    {
+        name: 'Compass Mining',
+        line: 'Bitcoin mining',
+        copy: 'We built the first release of the mining platform. As Compass hired engineers, we documented the system and reviewed their code.',
+        id: 7,
     },
 ]
 
@@ -54,7 +56,7 @@ function showProject(index) {
     if (index) {
         image.src = controls[index].querySelector('img').src
         image.alt = project.name + ' · ' + project.line
-        image.toggleAttribute('data-large', index === 1 || index === 4)
+        image.toggleAttribute('data-large', Boolean(project.large))
         link.href = 'https://www.setlife.solutions/projects/' + project.id
     } else {
         drawMark()

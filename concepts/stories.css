@@ -39,7 +39,7 @@ em { font-weight: 400 }
 }
 .scenes { z-index: -1 }
 .scenes img { object-fit: cover; opacity: 0 }
-.scenes img:first-child { object-position: 50% 72% }
+.scenes img:last-child { object-position: 50% 72% }
 .scenes img.current { opacity: 1 }
 .scenes::after {
     content: "";
@@ -114,7 +114,7 @@ footer .brand { --mark: var(--ink) }
     .scenes::after {
         background: linear-gradient(0deg, #04150fea, #04150fac 32%, #04150f94 55%, #04150f36 80%, #04150fa1);
     }
-    .scenes img:first-child { object-position: 58% 60% }
+    .scenes img:last-child { object-position: 58% 60% }
     .story { padding: 3rem 0 clamp(2.5rem, 8svh, 6rem); margin-top: auto }
     .story h1 { font-size: clamp(2rem, 10vw, 4rem); line-height: 1.12 }
     .story p { font-size: 1.08rem; max-width: 34ch; margin: 1.2em 0 .7em }
