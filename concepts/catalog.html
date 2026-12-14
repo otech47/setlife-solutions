@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="theme-color" content="#f1f2f0">
+    <title>Custom software engineering | SetLife Solutions</title>
+    <link rel="icon" href="mark.svg" type="image/svg+xml">
+    <link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/worksteps_tablet_device.webp" as="image">
+    <link rel="stylesheet" href="base.css">
+    <link rel="stylesheet" href="catalog.css">
+    <script defer src="art.js"></script>
+    <script defer src="catalog.js"></script>
+</head>
+<body>
+    <a class="skip" href="#work">Skip to work</a>
+    <header class="wrap" id="top">
+        <a class="brand" href="#top">SetLife Solutions</a>
+        <nav aria-label="Main">
+            <a href="#work">Work</a>
+            <a href="#services">Services</a>
+            <a href="#about">Approach</a>
+        </nav>
+        <a class="action" href="https://www.setlife.solutions/consultation">Start a project</a>
+    </header>
+    <main>
+        <section class="gallery wrap" id="work" aria-label="SetLife and selected projects">
+            <div class="stage">
+                <div class="copy" aria-live="polite" aria-atomic="true">
+                    <h1>Working software,<br>sooner<span>.</span></h1>
+                    <p>Our engineers build the most useful part of your product first. Try it with your team and decide what comes next.</p>
+                    <button class="link" type="button" id="next">See our work</button>
+                    <a class="link" id="case" hidden>View project</a>
+                </div>
+                <div class="object">
+                    <canvas width="620" height="525" tabindex="0" role="slider" aria-label="Rotate the SetLife symbol" aria-valuemin="-180" aria-valuemax="180" aria-valuenow="0"></canvas>
+                    <div class="rotate" aria-hidden="true">
+                        <svg viewBox="0 0 32 18" fill="none" stroke="currentColor" stroke-width="1.6">
+                            <path d="M15 15C8 15 2 12.5 2 9S8 3 16 3s14 2.4 14 6c0 2.5-3.7 4.6-8.5 5.4M11 11l4 4-4 3"/>
+                        </svg>Drag to rotate
+                    </div>
+                    <img class="model" src="assets/worksteps_tablet_device.webp" alt="" hidden>
+                </div>
+            </div>
+            <div class="selector" role="group" aria-label="Browse projects">
+                <button aria-pressed="true" aria-label="SetLife overview"><img src="mark.svg" alt=""><span>Overview</span></button>
+                <button aria-pressed="false" aria-label="WorkSTEPS"><img src="assets/worksteps_tablet_device.webp" alt=""><span>WorkSTEPS</span></button>
+                <button aria-pressed="false" aria-label="Compass Mining"><img src="assets/Compass_device.webp" alt=""><span>Compass Mining</span></button>
+                <button aria-pressed="false" aria-label="CareerScore"><img src="assets/CareerScore_device.webp" alt=""><span>CareerScore</span></button>
+                <button aria-pressed="false" aria-label="Angling Lines"><img src="assets/angling_lines_device.webp" alt=""><span>Angling Lines</span></button>
+            </div>
+        </section>
+        <section class="wrap index" id="services">
+            <h2>Services</h2>
+            <div>
+                <details open>
+                    <summary>Technical consulting</summary>
+                    <p>Which part should you build first? We look at how your team works, check technical constraints and estimate what it will take to test the idea.</p>
+                </details>
+                <details>
+                    <summary>Engineering management</summary>
+                    <p>We plan releases, coordinate developers and review the code. Each week you see what works, what needs a decision and how that affects your budget.</p>
+                </details>
+                <details>
+                    <summary>Product design</summary>
+                    <p>We map out a task with the people who do it. They can try a prototype and flag awkward steps before we write the application.</p>
+                </details>
+                <details>
+                    <summary>Software development</summary>
+                    <p>We build the screens, connect them to your systems, test real workflows and put the software into production.</p>
+                </details>
+                <details>
+                    <summary>Maintenance and support</summary>
+                    <p>We monitor the application, fix problems and release updates. Your team gets the documentation it needs to take over when it’s ready.</p>
+                </details>
+            </div>
+        </section>
+        <section id="about">
+            <div class="wrap index">
+                <p class="approach">How we work</p>
+                <div>
+                    <h2>Talk directly to the engineers building your product.</h2>
+                    <p>Bring us one job your software needs to do. We’ll work through it with you, put a first version in your hands and review it together every week.</p>
+                    <a class="action" href="https://www.setlife.solutions/consultation">Schedule a consultation</a>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <nav class="wrap" aria-label="Company">
+            <a class="brand" href="#top">SetLife Solutions</a>
+            <a href="https://www.setlife.solutions/projects">Full portfolio</a>
+            <a href="https://www.setlife.solutions/service-packages">Service packages</a>
+            <a href="https://www.setlife.solutions/contributor-inquiry">Join the team</a>
+            <a href="https://github.com/setlife-network">GitHub</a>
+        </nav>
+    </footer>
+    <nav class="compare" aria-label="Design previews">
+        <a href="./">All designs</a>
+        <a href="catalog.html" aria-label="A. Project index" aria-current="page">A</a>
+        <a href="stories.html" aria-label="B. Client stories">B</a>
+        <a href="print.html" aria-label="C. Project planner">C</a>
+    </nav>
+</body>
+</html>

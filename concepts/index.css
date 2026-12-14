@@ -1,0 +1,48 @@
+:root {
+    --ink: #f5f5ee;
+    --page: #192021;
+    --focus: #f7b689;
+    --accent: #ff7543;
+    --measure: 80rem;
+}
+main { padding-block: 2.5rem }
+h1 { margin-block: 6svh .75em; font-size: clamp(2.3rem, 5.2vw, 5.7rem); font-weight: 550; letter-spacing: -.04em }
+nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2vw }
+nav a { display: block }
+nav a:hover { text-decoration: none; color: #ffad86 }
+.thumbnail { aspect-ratio: 1.22; display: grid; place-items: center; background: #f1f2f0; overflow: clip }
+.thumbnail > * { grid-area: 1 / 1; width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: cover }
+.thumbnail img { object-position: center 70% }
+nav a:last-child .thumbnail { background: #fbf5e7 }
+.inks, .inks g { mix-blend-mode: multiply }
+.thumbnail svg { width: 90% }
+.label { display: flex; align-items: center; gap: .7rem; margin: 1.5rem 0 .7rem }
+.label span { border: 1px solid #f5f5ee77; padding: .18em .48em; border-radius: .25rem; font-weight: 600; font-size: 1rem }
+h2 { font-weight: 570; letter-spacing: -.025em; font-size: clamp(1.2rem, 2.1vw, 1.85rem) }
+.arrow { margin-left: auto; margin-right: .35rem; transform: rotate(-45deg) }
+p { color: #c6cfce; font-size: 1.08rem; max-width: 34ch }
+.guide { max-width: none; margin-top: 2rem; border-top: 1px solid #fcfff73d; padding-top: 1.5rem; font-size: 1rem }
+@media (max-width: 50rem) {
+    main { padding-block: 1rem 2rem }
+    h1 { margin-block: 2.5rem .85em; font-size: clamp(1.65rem, 8.4vw, 3.2rem) }
+    nav { grid-template-columns: 1fr; gap: 0 }
+    nav a {
+        display: grid;
+        border-top: 1px solid #fcfff73d;
+        grid-template-columns: 29% 1fr;
+        gap: .6rem 4vw;
+        padding-block: 1.35rem;
+    }
+    .thumbnail { grid-row: 1 / 3; height: 100%; width: 100%; aspect-ratio: .92 }
+    .thumbnail canvas, .thumbnail svg, .thumbnail img { min-height: 0; width: 100%; max-height: 44vw }
+    .label { margin: 0; align-self: end; gap: .5rem }
+    .label span { font-size: .82rem }
+    .arrow { width: 1.12rem }
+    p { font-size: .98rem; align-self: start }
+    .guide { margin-top: 0; font-size: .94rem }
+}
+@media (max-width: 22rem) {
+    .label { gap: .35rem }
+    .label h2 { font-size: 1.05rem }
+    p { font-size: .9rem }
+}

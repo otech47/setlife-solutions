@@ -1,0 +1,144 @@
+@font-face {
+    font-family: Hanken;
+    src: url(fonts/hanken-grotesk.woff2) format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+}
+:root {
+    --page: #f1f2f0;
+    --ink: #171a1a;
+    --focus: #ae3204;
+    --accent: #fb5023;
+    --inset: clamp(1.25rem, 5vw, 6rem);
+    --measure: 96rem;
+    color: var(--ink);
+    background: var(--page);
+    font: 100%/1.45 Hanken, sans-serif;
+    font-variant-numeric: tabular-nums;
+    scrollbar-color: var(--accent) var(--page);
+    caret-color: var(--focus);
+    text-underline-offset: .22em;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 1rem;
+}
+* { box-sizing: border-box }
+body, p, h1, h2, h3, ul, figure, blockquote { margin: 0 }
+h1, h2, h3 { line-height: 1.05; text-wrap: balance }
+p, blockquote { text-wrap: pretty; max-width: 63ch }
+a { color: inherit; text-decoration: none }
+button {
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+a, button, summary { touch-action: manipulation }
+button, summary { -webkit-tap-highlight-color: transparent }
+summary { cursor: pointer; list-style: none }
+summary::-webkit-details-marker { display: none }
+img, svg { display: block; max-width: 100% }
+[hidden] { display: none !important }
+::selection { background: var(--ink); color: var(--page) }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px }
+.wrap {
+    width: min(100% - 2 * var(--inset), var(--measure));
+    margin-inline: auto;
+}
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: .55em;
+    min-height: 44px;
+    font-size: clamp(1.1rem, 1rem + .5vw, 1.48rem);
+    font-weight: 740;
+    letter-spacing: -.04em;
+    white-space: nowrap;
+    line-height: 1;
+}
+.brand::before {
+    content: "";
+    width: 1em;
+    height: 1.34em;
+    flex: none;
+    background-color: var(--mark, var(--accent));
+    mask: url(mark.svg) center / contain no-repeat;
+}
+.action, .link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 46px;
+    gap: .75em;
+    font-weight: 650;
+    line-height: 1.2;
+}
+.action::after, .link::after, .arrow {
+    content: "";
+    mask: url(arrow.svg) center / contain no-repeat;
+    flex: none;
+    display: inline-block;
+    width: 1.32em;
+    height: 1.32em;
+    background: currentColor;
+}
+.action::after { transform: rotate(-45deg) }
+.down::after { transform: rotate(90deg) }
+nav a { display: inline-flex; align-items: center; min-height: 44px }
+:where(nav a, .link):hover { text-decoration: underline }
+header, header nav, footer nav, .compare {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(1rem, 3vw, 3.5rem);
+}
+header { min-height: clamp(4.7rem, 8vw, 6.75rem) }
+header nav { margin-left: auto; font-weight: 550 }
+footer nav { flex-wrap: wrap; gap: .15rem 1.5rem; padding-block: 1.25rem }
+footer nav .brand { margin-right: auto }
+.compare {
+    background: #1c2022;
+    color: #fafbf9;
+    --focus: #fa9c75;
+    padding: .7rem max(var(--inset), (100% - var(--measure)) / 2) calc(.7rem + env(safe-area-inset-bottom));
+    font-size: .94rem;
+    font-weight: 550;
+}
+.compare a:first-child { margin-right: auto; gap: .6em }
+.compare a:first-child::before {
+    content: "";
+    width: 14px;
+    height: 14px;
+    border-inline: 3px solid;
+    background: linear-gradient(currentColor, currentColor) center / 3px 100% no-repeat;
+}
+.compare a[aria-current] { color: #ffac8b; text-decoration: underline }
+.skip {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    padding: .75rem;
+    color: var(--ink);
+    background: var(--page);
+    z-index: 10;
+}
+.skip:not(:focus) { clip-path: inset(50%) }
+@media (max-width: 46rem) {
+    header nav { display: none }
+    header { gap: .45rem }
+    header .action { font-size: .9rem }
+    footer nav .brand { flex-basis: 100% }
+    footer nav { justify-content: start; font-size: .94rem }
+    .compare { gap: .45rem }
+    .compare a:not(:first-child) { justify-content: center; width: 44px }
+}
+@media (max-width: 22rem) {
+    header .action { padding-inline: .72rem; gap: .4rem; white-space: nowrap }
+    .brand { font-size: .98rem; gap: .4em }
+    .compare { padding-inline: .9rem }
+}
+@media (prefers-reduced-motion: no-preference) {
+    :root { scroll-behavior: smooth }
+    .action { transition: color .18s, background-color .18s }
+}
