@@ -18,7 +18,6 @@
     --focus: #bd3c09;
     --sky: var(--navy);
     --type: var(--paper);
-    --highlight: #ffcb7a;
     --measure: 82rem;
     --inset: clamp(1.25rem, 5.5vw, 7rem);
     --bar: 0px;
@@ -43,12 +42,10 @@
     --type: var(--ink);
     --mark: currentColor;
 }
-:root[data-day] {
-    --sky: var(--paper);
-    --type: var(--navy);
-    --highlight: #0c527d;
+:root[data-studio] {
+    --bar: calc(62px + env(safe-area-inset-bottom));
+    overflow-anchor: none;
 }
-:root[data-studio] { --bar: calc(62px + env(safe-area-inset-bottom)) }
 body { padding-bottom: var(--bar); letter-spacing: -.012em }
 body::before {
     content: "";
@@ -67,14 +64,8 @@ header .action:hover, .case a:hover, .tally a:hover, .tasks a:hover { text-decor
 a:active, button:active { opacity: .8 }
 p, .tasks a, .brief { font-size: clamp(1.04rem, 1.33vw, 1.28rem); line-height: 1.45 }
 h2 { font-size: clamp(2.55rem, 5.2vw, 5.1rem); font-weight: 730; letter-spacing: -.04em; line-height: .99 }
-[data-lead="service"] main h2, [data-lead="service"] .client h3 {
-    font-family: Bodoni, Georgia, serif;
-    font-weight: 400;
-    letter-spacing: -.035em;
-    line-height: 1.08;
-}
 [data-lead="work"] main h2 { font-weight: 470 }
-.city, .press, .tally, .exhibition { display: none }
+.press, .tally, .exhibition { display: none }
 [data-lead="work"] .work-title {
     position: absolute;
     clip-path: inset(50%);
@@ -84,67 +75,222 @@ h2 { font-size: clamp(2.55rem, 5.2vw, 5.1rem); font-weight: 730; letter-spacing:
     white-space: nowrap;
     margin: 0;
 }
-[data-lead="service"] .city, [data-lead="speed"] :is(.press, .tally) { display: block }
-.city, .press {
+[data-lead="speed"] :is(.press, .tally) { display: block }
+.press {
     --focus: currentColor;
     background: var(--sky);
     color: var(--type);
     overflow: clip;
 }
-.city { text-align: center; padding-top: clamp(2rem, 3vw, 4.5rem) }
-.city .wrap { position: relative; z-index: 1 }
-.city h1 {
-    font: 400 min(8.15vw, 8rem)/1.02 Bodoni, Georgia, serif;
-    letter-spacing: -.033em;
-    margin-inline: auto;
+.handoff, .record, .scope, .print-contact { display: none }
+[data-lead="handoff"] .handoff,
+[data-lead="record"] .record,
+[data-lead="scope"] .scope { display: block }
+[data-lead="handoff"] {
+    --page: #e8e8e6;
+    --ink: #171715;
+    --accent: #fc480f;
+    --focus: #932600;
+    --type: var(--ink);
+    --sky: var(--page);
 }
-.city h1 em { color: var(--highlight); letter-spacing: -.04em; padding-right: .08em; white-space: nowrap }
-.city p {
-    margin: clamp(1.1rem, 2vw, 1.75rem) auto clamp(1.35rem, 2.5vw, 2rem);
-    font-size: clamp(1.06rem, 1.52vw, 1.44rem);
-    max-width: 48ch;
-    text-wrap: balance;
+[data-lead="handoff"] header, [data-lead="scope"] header { border-bottom: 1px solid var(--line) }
+.handoff { overflow: clip }
+.cover {
+    display: grid;
+    grid-template-columns: 48% 52%;
+    align-items: end;
+    padding-top: clamp(3.3rem, 6vw, 7rem);
 }
-#clock {
-    display: inline-flex;
-    justify-content: center;
-    gap: 3px;
-    border: 1px solid color-mix(in srgb, var(--type) 45%, transparent);
-    padding: 3px;
-    border-radius: 3rem;
-    background: var(--sky);
+.pitch { z-index: 1; align-self: center; padding-bottom: clamp(3.3rem, 6vw, 7rem) }
+.pitch h1 {
+    font-weight: 795;
+    font-size: min(7.7vw, 7.15rem);
+    line-height: .94;
+    letter-spacing: -.04em;
+    margin-left: -.045em;
 }
-#clock button {
+.intro {
+    max-width: 38ch;
+    margin-block: clamp(1.45rem, 2.25vw, 2.15rem);
+    font-size: clamp(1.12rem, 1.55vw, 1.48rem);
+    line-height: 1.37;
+}
+.pitch .link, .specimen .link, .documentary .link {
+    gap: 1.8em;
+    font-size: clamp(1rem, 1.24vw, 1.22rem);
+    min-height: 3.25em;
+    padding: .8em 1.25em;
+    background: var(--ink);
+    color: var(--page);
+}
+.pitch .link::after { color: var(--accent) }
+.pitch .link:hover, [data-lead="handoff"] #inquiry .action { background: var(--accent); color: var(--ink) }
+.pitch .link:hover::after { color: inherit }
+.manual {
+    display: block;
+    width: 124%;
+    transform: translateX(-5%);
+    aspect-ratio: 1.25;
+    background: url(assets/manual.webp) center bottom / 100% auto no-repeat;
+    mask-image: linear-gradient(to right, transparent, #000 5% 94%, transparent),
+        linear-gradient(to bottom, transparent, #000 1.25%);
+    mask-composite: intersect;
+}
+.manual:focus-visible { outline-offset: -1.75rem }
+.contents { background: var(--ink); color: var(--page); --focus: var(--accent); --line: #ffffff59 }
+.contents .wrap, .history {
+    display: grid;
+    grid-template-columns: 42% 50%;
+    justify-content: space-between;
+    padding-block: calc(var(--space) * .82);
+}
+.contents h2, .history h2 { max-width: 12ch }
+.contents p, .history p { margin-top: 1.35rem; max-width: 38ch }
+.exit { max-width: 29rem; margin-top: 1.45rem; border-block: 1px solid var(--line); font-size: clamp(1rem, 1.35vw, 1.25rem) }
+.exit summary { font-weight: 600; padding-block: 1rem; line-height: 1.25 }
+.exit .fold { color: #ff7146 }
+.exit p { margin-top: .2rem; font-size: 1rem }
+.exit button { text-decoration: underline; min-height: 44px; font-size: 1rem; margin: .5rem .65rem .6rem 0 }
+.exit span { font-size: .95rem }
+.contents p a { text-decoration: underline; text-decoration-color: var(--accent) }
+.files h3 { font-size: clamp(1.6rem, 2.45vw, 2.6rem); letter-spacing: -.03em; font-weight: 620 }
+.files p { max-width: 48ch; margin-block: .95rem 2rem }
+.files > a {
     display: flex;
-    gap: .42em;
     align-items: center;
-    border-radius: 2rem;
-    padding: .55rem clamp(.6rem, 1.35vw, 1.35rem);
-    font-size: clamp(.82rem, 1.15vw, 1.04rem);
-    line-height: 1;
-    font-weight: 700;
-    min-height: 44px;
+    padding-block: 1em;
+    border-top: 1px solid var(--line);
+    gap: 1.1em;
+    font-size: clamp(1rem, 1.6vw, 1.45rem);
+    font-weight: 575;
+    line-height: 1.25;
 }
-#clock span { font-weight: 480 }
-#clock button[aria-pressed="true"] { background: var(--type); color: var(--sky) }
-#clock button:focus-visible { outline-color: var(--highlight) }
-#clock button:hover span { text-decoration: underline }
-#clock svg { fill: none; stroke: currentColor; stroke-width: 1.8 }
-.skyline {
-    position: relative;
-    height: clamp(29rem, 55vw, 64rem);
-    margin-top: max(-8.3vw, -9rem);
-    background: url(assets/evening.webp) center top / cover no-repeat;
-    mask-image: linear-gradient(transparent, black 6%);
+.files a span { font: 500 .8em ui-monospace, monospace; color: #ff7146 }
+.files > a:last-child { border-bottom: 1px solid var(--line) }
+.files .arrow { margin-left: auto }
+.files a[download] .arrow { transform: rotate(90deg) }
+.files a:hover { color: #ff926e }
+[data-lead="record"] {
+    --sky: #0d141b;
+    --ink: #101c22;
+    --page: #faf8f1;
+    --type: var(--page);
+    --accent: #fbd389;
+    --focus: #184874;
 }
-.skyline::after {
-    content: "";
+[data-lead="record"] header {
     position: absolute;
-    inset: 0;
-    background: url(assets/city.webp) center top / cover no-repeat;
-    opacity: 0;
+    z-index: 1;
+    inset: 0 0 auto;
 }
-[data-day] .skyline::after { opacity: 1 }
+[data-lead="record"] :is(footer .brand::before, .client .action, .tasks a) { --accent: #b55b13 }
+.documentary {
+    background:
+        linear-gradient(90deg, #07101ae8 2%, #0a101bd4 36%, #0a101b9c 49%, transparent 68%),
+        linear-gradient(#080f18c2, transparent 23%),
+        var(--sky) url(assets/6Ips_2SI-qE.webp) right center / cover no-repeat;
+    color: var(--page);
+    --focus: var(--accent);
+}
+.documentary .wrap {
+    padding-block: clamp(10rem, 13vw, 15rem) clamp(4rem, 8.2vw, 9rem);
+    min-height: min(56vw, 55rem);
+    align-content: center;
+}
+.documentary h1 {
+    font-size: min(6.35vw, 6rem);
+    line-height: .99;
+    letter-spacing: -.04em;
+    font-weight: 580;
+}
+.documentary em {
+    display: block;
+    margin-block: .08em .4em;
+    color: var(--accent);
+    font: italic 400 1.03em/1.08 Bodoni, Georgia, serif;
+}
+.documentary .intro { max-width: 35ch; text-shadow: 0 1px 6px #000b }
+.documentary .link { background: var(--accent); color: var(--sky) }
+.documentary .link:hover { background: var(--page) }
+.history, [data-lead="record"] .planner .wrap { border-bottom: 1px solid var(--line) }
+.history .link { margin-top: 1.5rem; max-width: 100%; border-bottom: 1px solid; text-align: left }
+.history .link::after, .history dt .arrow { transform: rotate(-45deg); margin-right: .3em }
+.history dl { margin: 0 }
+.history dt, .history dt a { display: flex; align-items: center; gap: .4em }
+.history dt {
+    justify-content: space-between;
+    font-size: clamp(1.4rem, 2.1vw, 2.1rem);
+    line-height: 1.05;
+    font-weight: 730;
+    letter-spacing: -.03em;
+}
+.history dt a { min-height: 44px }
+.history dt a:hover { text-decoration: underline }
+.history dt .arrow { font-size: .63em }
+.history dt span { font-size: max(.875rem, .66em); letter-spacing: 0; white-space: nowrap; font-weight: 500 }
+.history dd { margin: .5em 0 0; font-size: clamp(1.04rem, 1.33vw, 1.28rem) }
+.history dd:not(:last-child) { border-bottom: 1px solid var(--line); padding-bottom: 1.5em; margin-bottom: 1.35em }
+[data-lead="record"] .work-title { padding-top: var(--space) }
+[data-lead="scope"] {
+    --ink: #112776;
+    --sky: #1739c5;
+    --type: #f9f8ef;
+    --page: var(--type);
+    --accent: #183cc6;
+    --focus: #163898;
+    --mark: currentColor;
+    --lemon: #efff79;
+}
+[data-lead="scope"] header { --mark: var(--lemon) }
+.scope { background: var(--sky); color: var(--type); overflow: clip }
+.scope .wrap {
+    padding-block: clamp(3.4rem, 6.8vw, 8rem) clamp(4.2rem, 8.3vw, 9rem);
+    display: grid;
+    align-items: center;
+    grid-template-columns: 51% 44%;
+    justify-content: space-between;
+}
+.scope h1 {
+    font-size: min(7.76vw, 7.2rem);
+    letter-spacing: -.04em;
+    line-height: 1;
+    font-weight: 605;
+}
+.scope h1 em { font: italic 1.04em/1.05 Bodoni, Georgia, serif; color: var(--lemon); padding-right: .12em }
+.scope .intro { margin-bottom: 0; max-width: 35ch }
+.specimen {
+    --line: #4051a37a;
+    color: var(--ink);
+    background-color: var(--page);
+    padding: clamp(1.8rem, 3.25vw, 3.6rem);
+    box-shadow: -6px 7px 0 #c3cdf3, -12px 14px 0 #8e9de0;
+    border-top: 8px solid var(--lemon);
+}
+.specimen label, .specimen h2 {
+    display: block;
+    margin-bottom: .35em;
+    font: 700 clamp(.84rem, 1.05vw, 1rem)/1.3 ui-monospace, monospace;
+}
+.specimen h2 { margin-top: 1.35em; letter-spacing: 0 }
+.specimen p { line-height: 1.38; font-size: clamp(1rem, 1.25vw, 1.27rem) }
+.specimen select {
+    cursor: pointer;
+    display: block;
+    min-height: 48px;
+    padding: .1em 0 .28em;
+    width: 100%;
+    border: 0;
+    border-bottom: 2px solid;
+    color: inherit;
+    background: none;
+    border-radius: 0;
+    font: 690 clamp(1.35rem, 2.3vw, 2.12rem)/1.2 Hanken, sans-serif;
+    letter-spacing: -.033em;
+}
+.specimen .link { background: var(--accent); margin-top: 1.5rem }
+.specimen .link:hover { background: var(--ink) }
+[data-lead="scope"] #inquiry .action { background: var(--lemon); color: var(--ink) }
 .press .wrap {
     display: grid;
     grid-template-columns: 48% 52%;
@@ -237,44 +383,7 @@ details[open] .fold path:last-child { display: none }
 }
 .tasks p, .approach p { max-width: 49ch; opacity: .84 }
 .tasks a { margin-block: .65rem 1.6rem; border-bottom: 2px solid var(--accent) }
-[data-lead="service"] .tasks summary::before {
-    content: "";
-    flex: none;
-    width: .4em;
-    height: .4em;
-    border-radius: 50%;
-    border: 2px solid;
-    margin-right: .18em;
-}
-[data-lead="service"] .tasks .fold { margin-left: auto }
-[data-lead="service"] .tasks [open] summary::before { background: var(--accent); border-color: var(--accent) }
 summary:hover { text-decoration: underline; text-decoration-thickness: 1px }
-.sample {
-    margin-top: 1.7rem;
-    padding-block: 1.3rem;
-    border-block: 1px solid var(--line);
-}
-.sample h3 { font-size: 1.25rem; font-weight: 670; letter-spacing: -.02em }
-.sample ol { padding: 0; margin: 1.25rem 0 0; list-style: none }
-.sample li { position: relative; padding: 0 0 1.2rem 1.55rem }
-.sample li:last-child { padding-bottom: 0 }
-.sample li::before, .sample li:not(:last-child)::after { content: ""; position: absolute; background: var(--ink) }
-.sample li::before { width: 10px; height: 10px; left: 0; top: .4rem; border-radius: 50% }
-.sample li:not(:last-child)::after { left: 4px; width: 2px; top: .8rem; height: 100%; opacity: .35 }
-.sample strong { font-size: 1rem; font-weight: 670 }
-.sample p { font-size: 1rem; margin-top: .25rem }
-#decision { display: flex; gap: .45rem; flex-wrap: wrap; margin-top: .5rem }
-#decision button {
-    min-height: 44px;
-    border: 1px solid var(--ink);
-    padding: .6em .9em;
-    font-size: .95rem;
-    font-weight: 570;
-}
-#decision button:hover { text-decoration: underline }
-#decision button[aria-pressed="true"] { background: var(--ink); color: var(--page) }
-.sample:has([aria-pressed="true"]) li:last-child::before { background: var(--accent) }
-.sample:has([aria-pressed="true"]) #reply { opacity: 1 }
 #work { padding-bottom: var(--space) }
 .work-title { margin-bottom: .65em }
 .collection { display: grid; gap: calc(.77 * var(--space)) }
@@ -284,9 +393,9 @@ summary:hover { text-decoration: underline; text-decoration-thickness: 1px }
     justify-content: space-between;
     align-items: center;
 }
-[data-lead="service"] #museum { grid-row: 1 }
-[data-lead="service"] #fedi, [data-lead="speed"] #museum { grid-template-columns: 38% 54% }
-[data-lead="service"] #fedi .display, [data-lead="speed"] #museum .display { grid-column: 2; grid-row: 1 }
+[data-lead="handoff"] #museum { grid-row: 1 }
+[data-lead="handoff"] #fedi, :is([data-lead="speed"], [data-lead="record"], [data-lead="scope"]) #museum { grid-template-columns: 38% 54% }
+[data-lead="handoff"] #fedi .display, :is([data-lead="speed"], [data-lead="record"], [data-lead="scope"]) #museum .display { grid-column: 2; grid-row: 1 }
 .display { position: relative; overflow: clip; color: #fff; --focus: #fff; isolation: isolate }
 #fedi .display {
     background: #122294 url(assets/glass.webp) center / cover no-repeat;
@@ -505,8 +614,6 @@ footer .wrap { padding-block: 2rem }
 #copy-feedback { overflow-wrap: anywhere }
 html:has(dialog[open]) { overflow: hidden }
 @media (max-width: 64rem) {
-    .city p { max-width: 43ch }
-    .city h1 { font-size: 8.6vw }
     .press h1 { font-size: 8.6vw }
     .press .wrap { grid-template-columns: 50% 50% }
     .receipt { padding: 2.2rem }
@@ -515,7 +622,7 @@ html:has(dialog[open]) { overflow: hidden }
     .case .measure span { flex-basis: 100%; margin-left: 0 }
     .phone { width: 35% }
     .case, [data-lead="work"] .case { grid-template-columns: 50% 44% }
-    [data-lead="service"] #fedi, [data-lead="speed"] #museum, [data-lead="work"] .case { grid-template-columns: 44% 50% }
+    [data-lead="handoff"] #fedi, :is([data-lead="speed"], [data-lead="record"], [data-lead="scope"]) #museum, [data-lead="work"] .case { grid-template-columns: 44% 50% }
     .client h3 { font-size: clamp(2.5rem, 5.1vw, 4rem) }
     .client .tagline { font-size: 1.3rem }
     .screens button { font-size: .86rem; padding-inline: .85em }
@@ -526,11 +633,6 @@ html:has(dialog[open]) { overflow: hidden }
 }
 @media (max-width: 48rem) {
     header nav { display: none }
-    .city { padding-top: clamp(1.35rem, 5.5svh, 3.8rem) }
-    .city h1 { font-size: clamp(3.5rem, 15.45vw, 6.4rem); line-height: .99 }
-    .city h1 em { display: block }
-    .city p { max-width: 36ch; margin-block: 1.45rem 1.55rem; line-height: 1.35 }
-    .skyline { height: clamp(17rem, 88vw, 33rem); margin-top: .15rem }
     .press .wrap { display: block; padding-block: clamp(1.6rem, 5vw, 2.1rem) 1.1rem }
     .press h1 { font-size: min(18.2vw, 6rem); line-height: .97; letter-spacing: -.04em }
     .press p { font-size: clamp(1.03rem, 4.45vw, 1.29rem); margin-block: 1.15rem; max-width: 36ch }
@@ -545,11 +647,11 @@ html:has(dialog[open]) { overflow: hidden }
     .tasks summary { font-size: clamp(1.24rem, 5vw, 1.5rem) }
     .work-title { margin-bottom: 1.65rem }
     .collection { gap: 3.25rem }
-    .case, [data-lead="service"] #fedi, [data-lead="speed"] #museum, [data-lead="work"] .case {
+    .case, [data-lead="handoff"] #fedi, :is([data-lead="speed"], [data-lead="record"], [data-lead="scope"]) #museum, [data-lead="work"] .case {
         grid-template-columns: minmax(0, 1fr);
         row-gap: 1.5rem;
     }
-    [data-lead="service"] #fedi .display, [data-lead="speed"] #museum .display, [data-lead="work"] .display { grid-column: 1 }
+    [data-lead="handoff"] #fedi .display, :is([data-lead="speed"], [data-lead="record"], [data-lead="scope"]) #museum .display, [data-lead="work"] .display { grid-column: 1 }
     .display { margin-inline: calc(0px - var(--inset)) }
     #museum img { aspect-ratio: 1.48 }
     .client h3 { font-size: clamp(2.35rem, 9.8vw, 3.6rem) }
@@ -579,11 +681,6 @@ html:has(dialog[open]) { overflow: hidden }
 @media (max-width: 23rem) {
     header .action { padding-inline: 0; gap: .2em; font-size: .82rem }
     header .brand { font-size: 1rem }
-    #clock button { font-size: .75rem; gap: .28em; padding-inline: .5rem }
-    #clock svg { width: 15px }
-    .city p { font-size: 1rem }
-    #decision button { font-size: .86rem; padding-inline: .65rem }
-    .city h1 { font-size: 15.4vw }
     .screens button { font-size: .86rem }
     #studio button { font-size: .8rem; padding-inline: 2.6vw }
     .sheet { padding-inline: 1rem }
@@ -594,7 +691,76 @@ html:has(dialog[open]) { overflow: hidden }
     .receipt { padding: 2rem 1.75rem }
 }
 @media (prefers-reduced-motion: no-preference) {
-    .city, body::before, #clock, #clock button, header, .city em, .skyline::after { transition: background-color .65s, color .5s, opacity .8s }
     .case.showing { animation: arrive .35s ease-out }
     @keyframes arrive { from { opacity: .25; transform: translateY(8px) } }
+}
+
+@media (max-width: 64rem) {
+    .manual { width: 124%; transform: translateX(-4%) }
+    .scope .wrap { grid-template-columns: 44% 51% }
+    .scope h1 { font-size: 6.5vw }
+}
+@media (max-width: 48rem) {
+    .cover, .contents .wrap, .history, .scope .wrap { display: block }
+    .cover { padding-top: clamp(1.95rem, 5svh, 4rem) }
+    .pitch { position: relative; padding: 0 }
+    .pitch h1 { font-size: min(15.15vw, 6.15rem); line-height: .96; max-width: 13ch }
+    .intro { margin-block: 1.2rem; max-width: 37ch; font-size: clamp(1.04rem, 4.47vw, 1.26rem) }
+    .manual {
+        margin: 1.35rem auto 0;
+        position: relative;
+        left: 50%;
+        width: min(100vw, 35rem);
+        transform: translateX(-50%);
+    }
+    .pitch .link, .specimen .link, .documentary .link { min-height: 3em; padding: .82em 1.05em; font-size: 1rem }
+    .contents .wrap, .history { padding-block: var(--space) }
+    .files, .history dl { margin-top: 2.5rem }
+    .files > a { gap: .8em }
+    .history h2, .contents h2 { max-width: 16ch }
+    .documentary {
+        background:
+            linear-gradient(to bottom, #080f18bd, transparent 20% 27%, #0d141bca 43%, #0d141b 65%),
+            var(--sky) url(assets/6Ips_2SI-qE.webp) 58% top / auto 66% no-repeat;
+    }
+    .documentary .wrap { padding-block: clamp(17rem, 74vw, 25rem) 3.15rem }
+    .documentary h1 { font-size: min(9.8vw, 4.15rem); text-shadow: 0 1px 9px #000b }
+    .documentary em { margin-top: .16em; font-size: 1.29em }
+    .documentary .intro { max-width: 35ch }
+    .scope .wrap { padding-block: 2.3rem 3.55rem }
+    .scope h1 { font-size: min(14.25vw, 6.5rem) }
+    .scope .intro { max-width: 38ch }
+    .specimen { margin: 2.15rem 0 0 5px; box-shadow: -4px 5px 0 #c3cdf3, -8px 10px 0 #8e9de0; padding: clamp(1.2rem, 5.8vw, 2rem) }
+    .specimen select { font-size: clamp(1.1rem, 5.34vw, 1.75rem); min-height: 44px }
+}
+@media (max-width: 23rem) {
+    .files > a { font-size: .92rem }
+    .history .link { font-size: .9rem; gap: .4em }
+    .specimen .link { font-size: .95rem; gap: 1em }
+    .history dt { font-size: 1.28rem }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+    .manual { transition: scale .3s ease; transform-origin: center bottom }
+    .manual:hover { scale: 1.025 }
+}
+@media print {
+    [data-lead="record"] { --page: white; --ink: #161b21; --bar: 0px }
+    [data-lead="record"] body::before,
+    [data-lead="record"] body > :not(main, header),
+    [data-lead="record"] header > :not(.brand),
+    [data-lead="record"] main > :not(.record),
+    .history :is(button, .arrow), .documentary { display: none }
+    [data-lead="record"] .wrap { width: 100%; display: block; position: static; color: var(--ink) }
+    [data-lead="record"] header.wrap { min-height: 0; border-bottom: 1pt solid; padding-bottom: 12pt }
+    .history.wrap { padding-block: 22pt; border: 0 }
+    .history h2 { font-size: 28pt; max-width: none }
+    .history p, .history dd { font-size: 11pt; max-width: none; margin-block: 8pt 0 }
+    .history dl { margin: 20pt 0 }
+    .history dt { font-size: 17pt }
+    .history dt a { min-height: 0 }
+    .history dd::after { display: block; font-size: 10pt; margin-top: 4pt }
+    .history dd:nth-of-type(1)::after { content: "www.setlife.solutions/projects/8" }
+    .history dd:nth-of-type(2)::after { content: "www.setlife.solutions/projects/9" }
+    .history dd:nth-of-type(3)::after { content: "www.setlife.solutions/projects/11" }
+    .history .print-contact { display: block; border-top: 1pt solid; padding-top: 14pt; font-weight: 700 }
 }
