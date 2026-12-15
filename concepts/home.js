@@ -1,66 +1,71 @@
-const parameters = new URLSearchParams(location.search)
-const comparing = parameters.get('studio') === '1'
-const mark = rotatingMark(document.querySelector('#symbol canvas'))
-const includes = (group, value) => Array.from(group.querySelectorAll('button')).some(b => b.dataset.choice === value)
-const leads = document.querySelector('#leads')
-const methods = document.querySelector('#methods')
-let lead = includes(leads, parameters.get('lead')) ? parameters.get('lead') : 'speed'
-let method = includes(methods, parameters.get('method')) ? parameters.get('method') : 'process'
-
-const openings = {
-    speed: {
-        title: ['Working software,', 'sooner', '.'],
-        body: document.querySelector('.copy p').textContent,
-        front: 'With agentic engineering, software agents help write and test the code. Our engineers review the work and give your team a first version to try.',
-        object: 'symbol',
-        action: 'Plan a project',
-        target: '#plan',
-        heading: 'Speed appeals to a busy team.',
-        reason: 'A buyer with a backlog can picture an early release. Weekly reviews show how they can track progress. Without a specific task, the opening could fit many software firms.',
-    },
+const find = selector => document.querySelector(selector)
+const root = document.documentElement
+const params = new URLSearchParams(location.search)
+const comparing = params.get('studio') === '1'
+const options = {
     service: {
-        title: ['Is my permit', 'ready', '?'],
-        body: 'Give residents an answer without a phone call. We build software that lets people check a request online while staff keep using the records they already have.',
-        front: 'We build services like online permit tracking with agentic engineering. Software agents help write and test the code. Our engineers review it before release.',
-        object: 'permit',
-        action: 'Plan an online service',
-        target: '#plan',
-        heading: 'A familiar problem for agencies.',
-        reason: 'A permit tracker could spare residents a call and free staff to review applications. Other buyers may assume SetLife only works with government.',
+        name: 'City Hall',
+        title: 'Software for public services',
+        color: '#011d39',
+        task: 'service',
+        method: 'process',
+        reason: 'A resident applies at night and a reviewer picks it up in the morning. The story gives both people a role. A business buyer may assume we only work with government.',
+    },
+    speed: {
+        name: 'Paperwork',
+        title: 'Business software and systems integration',
+        color: '#f93704',
+        task: 'paperwork',
+        method: 'off',
+        reason: 'Operations teams can put a number on duplicate work before a call. The calculator measures time spent. It can’t predict how much an integration will save. The focus on data entry can undersell bigger projects.',
     },
     work: {
-        title: ['10 chapters.', '6 eras', '.'],
-        body: 'We turned a history book into a digital museum for Write Stuff Books. A reader can jump to a year, open a photograph or watch a film.',
-        front: 'We built a digital museum for Write Stuff Books. Our approach to agentic engineering puts software agents to work on code and tests, with engineers reviewing each change.',
-        object: 'volumes',
-        action: 'Explore the museum timeline',
-        target: '#museum',
-        heading: 'A project buyers can explore.',
-        reason: 'The numbers describe a real piece of work. They help a museum or library see a connection. A buyer replacing an internal system may need a closer example.',
+        name: 'Portfolio',
+        title: 'Software projects',
+        color: '#0c0e14',
+        task: 'product',
+        method: 'process',
+        reason: 'A buyer checking a referral can inspect a product immediately. Fedi and the museum show range, though neither demonstrates past government work. I’d use this approach for the projects page.',
     },
 }
-const engineering = document.querySelector('#engineering')
-const explanation = engineering.querySelector('p').textContent
-const placements = {
-    off: {
-        heading: 'Focus on the buyer’s role.',
-        reason: 'The page describes reviews and what staff can test. It leaves readers with less information about how SetLife works.',
-        copy: 'We build and test the software in small releases. Each week you’ll try the latest version with your staff and talk directly to our engineers about what to change.',
-    },
-    process: {
-        heading: 'Explain the method after the work.',
-        reason: 'Readers see what they can buy before learning who reviews the code. Someone who only reads the opening may miss the method.',
-        copy: explanation,
-    },
-    front: {
-        heading: 'Lead with the method.',
-        reason: 'Technical buyers see how the team works right away. A buyer skimming for a service has to learn a new term before deciding whether to call.',
-        copy: 'An engineer leads each release. Your staff try the new version and review it with us each week. Together we decide what to change and when it’s ready to launch.',
-    },
+const notes = find('#notes')
+const engineering = find('#method-description')
+const explanation = engineering.textContent
+const scope = find('#inquiry .wrap > p')
+const projectTypes = {
+    service: ['Planning a public service?', scope.textContent],
+    paperwork: ['Which systems need to share data?', 'Tell us where the information comes from and where you need it to go. We’ll look at what an integration would take and what fits your budget.'],
+    upgrade: ['Ready to replace an old system?', 'Tell us what the current software does well and where it slows you down. We’ll discuss how to test a replacement while your team keeps working.'],
+    product: ['What are you planning?', 'Tell us what your first customers need to do. We’ll discuss what to test with them and what fits your budget.'],
+}
+const residentText = find('.city p').textContent
+const pressText = find('.press p').textContent
+let lead = root.dataset.lead
+let method = ['front', 'off', 'process'].includes(params.get('method')) ? params.get('method') : options[lead].method
+let daytime = false
+
+function select(group, index) {
+    find(group).querySelectorAll('button').forEach((button, i) => button.setAttribute('aria-pressed', i === index))
 }
 
-function press(group, selected) {
-    group.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', button === selected))
+function bind(group, callback) {
+    find(group).querySelectorAll('button').forEach((button, index) => {
+        button.addEventListener('click', () => callback(index, button.dataset.choice))
+    })
+}
+
+function swipe(element, callback) {
+    let point
+    element.addEventListener('touchstart', event => {
+        point = event.touches.length === 1 ? event.touches[0] : null
+    }, { passive: true })
+    element.addEventListener('touchend', event => {
+        if (!point) return
+        const dx = event.changedTouches[0].clientX - point.clientX
+        const dy = event.changedTouches[0].clientY - point.clientY
+        if (Math.abs(dx) > Math.max(46, 1.6 * Math.abs(dy))) callback(dx < 0 ? 1 : -1)
+        point = null
+    }, { passive: true })
 }
 
 const examples = {
@@ -70,112 +75,111 @@ const examples = {
     product: 'We want customers to place a first order online. We need to test that they can complete checkout and that our team can see the order.',
 }
 
-function setTask(id) {
-    const group = document.querySelector('.task-list')
-    const choice = Array.from(group.children).find(button => button.getAttribute('aria-controls') === id)
-    if (!choice) return
-    press(group, choice)
-    document.querySelector('#example').textContent = examples[id]
-    document.querySelector('#brief-feedback').textContent = ''
-    document.querySelectorAll('.task-result > div').forEach(panel => { panel.hidden = panel.id !== id })
+const draft = find('#example')
+const edits = {}
+function setExample(id) {
+    const [heading, description] = projectTypes[id]
+    find('#inquiry h2').textContent = heading
+    scope.textContent = description
+    draft.dataset.topic = id
+    draft.value = edits[id] ?? examples[id]
+    find('#copy-example').disabled = !draft.value.trim()
+    find('#brief-feedback').textContent = ''
 }
-
-function pageURL(studio) {
-    const url = new URL('home.html', location.href)
-    if (studio) url.searchParams.set('studio', '1')
-    url.searchParams.set('lead', lead)
-    url.searchParams.set('method', method)
-    return url.href
-}
-
-function refresh() {
-    const opening = openings[lead]
-    const placement = placements[method]
-    const stop = document.createElement('span')
-    stop.textContent = opening.title[2]
-    document.querySelector('h1').replaceChildren(opening.title[0], document.createElement('br'), opening.title[1], stop)
-    document.querySelector('.copy p').textContent = method === 'front' ? opening.front : opening.body
-    const action = document.querySelector('.copy a')
-    action.textContent = opening.action
-    action.href = opening.target
-    document.querySelectorAll('.stage .object').forEach(object => { object.hidden = object.id !== opening.object })
-    if (lead === 'speed') mark.draw()
-    engineering.querySelector('summary').textContent = method === 'process' ? 'Agentic engineering' : 'Development and testing'
-    engineering.querySelector('p').textContent = placement.copy
-    document.querySelector('#back').href = comparing ? '#studio' : pageURL(true)
-    if (!comparing) return
-
-    press(leads, leads.querySelector('[data-choice="' + lead + '"]'))
-    press(methods, methods.querySelector('[data-choice="' + method + '"]'))
-    document.querySelector('#angle').textContent = opening.heading
-    document.querySelector('#tradeoff').textContent = opening.reason
-    document.querySelector('#placement').textContent = placement.heading
-    document.querySelector('#effect').textContent = placement.reason
-    const quote = document.querySelector('#phrase')
-    quote.hidden = method !== 'process'
-    quote.textContent = method === 'process' ? '“' + explanation + '”' : ''
-    document.querySelector('#view').href = pageURL(false)
-    document.querySelector('#copy-feedback').hidden = true
-    document.querySelector('#copy-link').textContent = 'Copy link'
-}
-
-function choose(nextLead, nextMethod) {
-    if (lead !== nextLead) setTask(nextLead === 'service' ? 'service' : 'paperwork')
-    lead = nextLead
-    method = nextMethod
-    refresh()
-    history.replaceState(null, '', pageURL(true))
-}
-
-function connectChoices(group, fn) {
-    group.querySelectorAll('button').forEach((button, index) => button.addEventListener('click', () => fn(button, index)))
-}
-
-if (comparing) {
-    document.querySelector('#studio').hidden = false
-    document.querySelector('#notes').hidden = false
-    document.querySelector('#top').hidden = true
-    document.title = 'Compare directions | SetLife Solutions'
-    document.body.classList.add('comparing')
-    connectChoices(leads, button => choose(button.dataset.choice, method))
-    connectChoices(methods, button => choose(lead, button.dataset.choice))
-    document.querySelector('#suggestion').addEventListener('click', () => {
-        choose('service', 'process')
-        leads.querySelector('[aria-pressed=true]').focus({ preventScroll: true })
-        document.querySelector('#studio').scrollIntoView()
+draft.addEventListener('input', () => {
+    edits[draft.dataset.topic] = draft.value
+    find('#copy-example').disabled = !draft.value.trim()
+    find('#brief-feedback').textContent = ''
+})
+document.querySelectorAll('.tasks details').forEach(task => {
+    task.addEventListener('toggle', () => {
+        if (task.open) setExample(task.id)
     })
-    document.querySelector('#copy-link').addEventListener('click', async event => {
-        const button = event.currentTarget
-        const link = pageURL(true)
-        const feedback = document.querySelector('#copy-feedback')
-        try {
-            await navigator.clipboard.writeText(link)
-            button.textContent = 'Link copied'
-        } catch {
-            feedback.hidden = false
-            feedback.textContent = link
-        }
-    })
-}
+})
 
-const permitSteps = ['Received', 'In review', 'Ready']
 document.querySelector('#copy-example').addEventListener('click', async () => {
     const result = document.querySelector('#brief-feedback')
     try {
-        await navigator.clipboard.writeText(document.querySelector('#example').textContent)
-        result.textContent = 'Copied. Paste it into Project Goals and edit it for your project.'
+        await navigator.clipboard.writeText(draft.value)
+        result.textContent = 'Copied.'
     } catch {
-        result.textContent = 'Select the example above and copy it to use in the form.'
+        draft.select()
+        result.textContent = 'Copy the selected text to use in the form.'
     }
 })
 
-let step = 1
-document.querySelector('.permit-stack').addEventListener('click', () => {
-    step = (step + 1) % permitSteps.length
-    document.querySelector('.ticket').dataset.step = step
-    document.querySelector('.stamp').textContent = permitSteps[step]
-    document.querySelector('#permit [role="status"]').textContent = 'Sample permit 042 is ' + permitSteps[step].toLowerCase() + '.'
+function clock(day) {
+    daytime = day
+    root.toggleAttribute('data-day', day)
+    find('meta[name="theme-color"]').content = day ? '#fdf4e2' : options[lead].color
+    find('.city em').textContent = day ? 'at work.' : 'after hours.'
+    let story = day
+        ? 'Staff can review the application, ask for a missing document and send a decision without retyping a thing.'
+        : residentText
+    if (method === 'front') {
+        story = day
+            ? 'Our engineers review the code that connects the application to the records staff already use.'
+            : 'We use agentic engineering to build public services. A resident can apply for a permit after dinner, right from their phone.'
+    }
+    find('.city p').textContent = story
+    select('#clock', day ? 1 : 0)
+}
+
+bind('#clock', index => clock(index === 1))
+
+bind('#decision', index => {
+    select('#decision', index)
+    find('#reply').textContent = index === 0
+        ? 'Your permit is approved. You can hold your picnic at Riverside Park on Saturday.'
+        : 'We need a site plan. Please add a sketch showing where you’ll set up the picnic tables.'
 })
+
+function countTime() {
+    const weekly = find('#weekly').valueAsNumber
+    const minutes = find('#minutes').valueAsNumber
+    const hours = Math.floor(weekly * minutes / 60)
+    const left = (weekly * minutes) % 60
+    find('output[for="weekly"]').value = weekly
+    find('output[for="minutes"]').value = minutes
+    find('#math').textContent = weekly + ' records × ' + minutes + (minutes === 1 ? ' minute' : ' minutes')
+    const whole = hours ? hours + (hours === 1 ? ' hour' : ' hours') : ''
+    find('#total').textContent = left ? (whole + ' ' + left + ' min').trim() : whole
+}
+
+find('#weekly').addEventListener('input', countTime)
+find('#minutes').addEventListener('input', countTime)
+find('#integration').addEventListener('click', () => {
+    find('#paperwork').open = true
+    find('.brief').open = true
+    examples.paperwork = 'We retype about ' + find('#weekly').value + ' records a week at ' + find('#minutes').value + ' min per record. We want to enter the details once and send them straight to the system our team uses.'
+    setExample('paperwork')
+})
+
+const screens = [
+    ['chat', 'A payment in a conversation on Fedi'],
+    ['space', 'The community home screen in Fedi'],
+    ['wallet', 'The Fedi wallet showing recent transactions'],
+]
+let screenIndex = 0
+function showScreen(index) {
+    screenIndex = (index + screens.length) % screens.length
+    const [name, description] = screens[screenIndex]
+    document.querySelectorAll('.phone img, #zoom img').forEach(img => {
+        img.alt = description
+        img.src = 'assets/' + name + '.webp'
+    })
+    select('#fedi .screens', screenIndex)
+    select('#zoom .screens', screenIndex)
+}
+const zoom = find('#zoom')
+find('.phone').addEventListener('click', () => zoom.showModal())
+zoom.addEventListener('click', event => {
+    if (event.target === zoom || event.target.closest('#zoom > button')) zoom.close()
+})
+bind('#fedi .screens', showScreen)
+bind('#zoom .screens', showScreen)
+swipe(find('.phone'), direction => showScreen(screenIndex + direction))
+swipe(find('#zoom img'), direction => showScreen(screenIndex + direction))
 
 const eras = [
     ['1926', '1939', 'Chapter 1'],
@@ -186,69 +190,147 @@ const eras = [
     ['2024', 'Today', 'Chapters 9 and 10'],
 ]
 
-function makeBook(container) {
-    const block = document.createElement('div')
-    block.className = 'book'
-    eras.forEach(([year, last], index) => {
-        const page = document.createElement('div')
-        page.className = 'leaf'
-        page.style.setProperty('--n', index)
-        const badge = document.createElement('img')
-        badge.src = 'assets/write-stuff.png'
-        badge.alt = ''
-        const date = document.createElement('strong')
-        date.append(year, document.createElement('br'), last)
-        const caption = document.createElement('span')
-        caption.textContent = 'Digital Museum'
-        page.append(badge, date, caption)
-        block.appendChild(page)
-    })
-    container.appendChild(block)
-    return block
-}
-const book = makeBook(document.querySelector('.folio'))
-makeBook(document.querySelector('#volumes'))
+eras.forEach(() => find('.chapters').append(document.createElement('i')))
 let era = 0
-function turn(direction) {
+function changeEra(direction) {
     era = (era + direction + eras.length) % eras.length
-    Array.from(book.children).forEach((page, i) => {
-        const order = (i - era + eras.length) % eras.length
-        page.style.setProperty('--n', order)
-    })
-    const [start, end, chapters] = eras[era]
-    document.querySelector('.era-bar .caption').textContent = 'Era ' + (era + 1) + ' of ' + eras.length + ' · ' + chapters
-    document.querySelector('.era-bar .sr').textContent = start + ' to ' + end
+    const [year, last, chapters] = eras[era]
+    find('.timeline b').textContent = year + ' to ' + last
+    find('.timeline span span').textContent = chapters
+    Array.from(find('.chapters').children).forEach((item, i) => item.classList.toggle('current', i === era))
 }
-connectChoices(document.querySelector('.era-bar'), (_, index) => turn(index ? 1 : -1))
-const phones = document.querySelector('.phones')
-const phoneBar = document.querySelector('.phone-bar')
-function showScreen(index) {
-    phones.dataset.active = index
-    Array.from(phones.children).forEach((image, i) => {
-        const offset = (i - index + 3) % 3
-        image.dataset.position = ['front', 'right', 'left'][offset]
-        image.setAttribute('aria-hidden', i !== index)
-    })
-    press(phoneBar, phoneBar.children[index])
-}
-connectChoices(phoneBar, (_, index) => showScreen(index))
-showScreen(1)
+changeEra(0)
+bind('.timeline', index => changeEra(index ? 1 : -1))
+swipe(find('.timeline'), changeEra)
 
-function swipe(element, callback) {
-    let start
-    element.addEventListener('touchstart', event => {
-        start = event.touches.length === 1 ? event.touches[0] : null
-    }, { passive: true })
-    element.addEventListener('touchend', event => {
-        if (!start) return
-        const dx = event.changedTouches[0].clientX - start.clientX
-        const dy = event.changedTouches[0].clientY - start.clientY
-        if (Math.abs(dx) > Math.max(46, 1.6 * Math.abs(dy))) callback(dx < 0 ? 1 : -1)
-        start = null
-    }, { passive: true })
+const collection = find('.collection')
+const projects = [find('#fedi'), find('#museum')]
+function showProject(index) {
+    select('.pick-project', index)
+    projects.forEach((project, i) => {
+        project.hidden = lead === 'work' && i !== index
+        project.classList.toggle('showing', lead === 'work' && i === index)
+    })
 }
-swipe(document.querySelector('.folio'), turn)
-swipe(phones, direction => showScreen((Number(phones.dataset.active) + direction + 3) % 3))
-connectChoices(document.querySelector('.task-list'), button => setTask(button.getAttribute('aria-controls')))
-setTask(lead === 'service' ? 'service' : 'paperwork')
-refresh()
+
+let featured = params.get('project') === 'museum' ? 1 : 0
+
+const opinions = {
+    off: 'The buyer sees what they can test each week. A technical reader may still wonder how the team works.',
+    process: 'I’d explain the method here. Buyers see the result first, then learn which decisions an engineer makes.',
+    front: 'This puts a technical term before the buyer’s problem. It could interest engineering leads, but a general buyer has to work harder to understand the offer.',
+}
+
+function url(studio) {
+    const link = new URL('home.html', location.href)
+    if (studio) link.searchParams.set('studio', '1')
+    link.searchParams.set('lead', lead)
+    if (lead === 'work' && featured) link.searchParams.set('project', 'museum')
+    if (method !== options[lead].method) link.searchParams.set('method', method)
+    return link.href
+}
+
+function wording() {
+    const upFront = method === 'front'
+    clock(daytime)
+    find('.press p').textContent = upFront
+        ? 'We use agentic engineering to connect your software so staff can stop copying the same details between systems.'
+        : pressText
+    find('.exhibition h1').textContent = upFront ? 'Agentic engineering in practice' : 'Software we’ve built'
+    find('#method-name').textContent = method === 'process' ? 'Agentic engineering' : 'Development and testing'
+    engineering.textContent = method === 'off'
+        ? 'We build and test the software in small releases. Each week you try the latest version with your staff and talk directly to the engineers about what to change.'
+        : explanation
+    select('#methods', Object.keys(opinions).indexOf(method))
+    find('#opinion').textContent = opinions[method]
+    find('#preview-text').href = upFront ? '#top' : '#approach'
+    find('#view').href = url(false)
+    find('#copy-link').textContent = 'Copy link'
+    find('#copy-feedback').hidden = true
+}
+
+function present() {
+    const choice = options[lead]
+    root.dataset.lead = lead
+    root.toggleAttribute('data-studio', comparing)
+    document.title = (comparing ? 'Compare homepages' : choice.title) + ' | SetLife Solutions'
+    const plan = find('#plan')
+    const work = find('#work')
+    if (lead === 'work') work.after(plan)
+    else work.before(plan)
+    const first = lead === 'service' ? 1 : 0
+    collection.prepend(projects[first])
+    showProject(featured)
+    const task = find('.tasks #' + choice.task)
+    task.parentNode.prepend(task)
+    document.querySelectorAll('.tasks details').forEach(item => { item.open = item === task })
+    setExample(choice.task)
+    find('#studio').hidden = !comparing
+    find('#angle').textContent = choice.name
+    find('#tradeoff').textContent = choice.reason
+    document.querySelectorAll('#evidence p').forEach(item => { item.hidden = item.dataset.for !== lead })
+    select('#leads', Object.keys(options).indexOf(lead))
+    daytime = false
+    wording()
+}
+
+bind('.pick-project', index => {
+    featured = index
+    showProject(featured)
+    find('#view').href = url(false)
+    find('#copy-link').textContent = 'Copy link'
+    find('#copy-feedback').hidden = true
+    history.replaceState(null, '', url(comparing))
+})
+
+if (comparing) {
+    bind('#leads', (index, key) => {
+        if (lead !== key) {
+            lead = key
+            method = options[lead].method
+            present()
+            history.replaceState(null, '', url(true))
+        }
+        window.scrollTo({ top: 0, behavior: 'instant' })
+    })
+    bind('#methods', (index, key) => {
+        method = key
+        wording()
+        history.replaceState(null, '', url(true))
+    })
+    find('#why').addEventListener('click', () => {
+        notes.showModal()
+        notes.scrollTop = 0
+    })
+    find('#close').addEventListener('click', () => notes.close())
+    notes.addEventListener('click', event => {
+        if (event.target === notes) notes.close()
+    })
+    find('#preview-text').addEventListener('click', () => notes.close())
+    find('#copy-link').addEventListener('click', async event => {
+        const button = event.currentTarget
+        const target = url(false)
+        try {
+            await navigator.clipboard.writeText(target)
+            button.textContent = 'Link copied'
+        } catch {
+            find('#copy-feedback').hidden = false
+            find('#copy-feedback').textContent = target
+        }
+    })
+}
+
+present()
+function openAnchor() {
+    const item = document.getElementById(location.hash.slice(1))
+    if (item && item.matches('.tasks details')) item.open = true
+    if (lead === 'work' && projects.includes(item)) {
+        featured = projects.indexOf(item)
+        showProject(featured)
+        find('#view').href = url(false)
+        item.scrollIntoView()
+    }
+}
+
+window.addEventListener('hashchange', openAnchor)
+openAnchor()
