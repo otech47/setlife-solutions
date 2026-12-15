@@ -4,31 +4,25 @@ const params = new URLSearchParams(location.search)
 const comparing = params.get('studio') === '1'
 const options = {
     service: {
-        name: 'City Hall',
         title: 'Software for public services',
         color: '#011d39',
         task: 'service',
         method: 'process',
-        reason: 'A resident applies at night and a reviewer picks it up in the morning. The story gives both people a role. A business buyer may assume we only work with government.',
     },
     speed: {
-        name: 'Paperwork',
         title: 'Business software and systems integration',
         color: '#f93704',
         task: 'paperwork',
         method: 'off',
-        reason: 'Operations teams can put a number on duplicate work before a call. The calculator measures time spent. It can’t predict how much an integration will save. The focus on data entry can undersell bigger projects.',
     },
     work: {
-        name: 'Portfolio',
         title: 'Software projects',
         color: '#0c0e14',
         task: 'product',
         method: 'process',
-        reason: 'A buyer checking a referral can inspect a product immediately. Fedi and the museum show range, though neither demonstrates past government work. I’d use this approach for the projects page.',
     },
 }
-const notes = find('#notes')
+let updateStudio
 const engineering = find('#method-description')
 const explanation = engineering.textContent
 const scope = find('#inquiry .wrap > p')
@@ -215,12 +209,6 @@ function showProject(index) {
 
 let featured = params.get('project') === 'museum' ? 1 : 0
 
-const opinions = {
-    off: 'The buyer sees what they can test each week. A technical reader may still wonder how the team works.',
-    process: 'I’d explain the method here. Buyers see the result first, then learn which decisions an engineer makes.',
-    front: 'This puts a technical term before the buyer’s problem. It could interest engineering leads, but a general buyer has to work harder to understand the offer.',
-}
-
 function url(studio) {
     const link = new URL('home.html', location.href)
     if (studio) link.searchParams.set('studio', '1')
@@ -241,19 +229,14 @@ function wording() {
     engineering.textContent = method === 'off'
         ? 'We build and test the software in small releases. Each week you try the latest version with your staff and talk directly to the engineers about what to change.'
         : explanation
-    select('#methods', Object.keys(opinions).indexOf(method))
-    find('#opinion').textContent = opinions[method]
-    find('#preview-text').href = upFront ? '#top' : '#approach'
-    find('#view').href = url(false)
-    find('#copy-link').textContent = 'Copy link'
-    find('#copy-feedback').hidden = true
+    updateStudio?.(lead, method)
 }
 
 function present() {
     const choice = options[lead]
     root.dataset.lead = lead
     root.toggleAttribute('data-studio', comparing)
-    document.title = (comparing ? 'Compare homepages' : choice.title) + ' | SetLife Solutions'
+    if (!comparing) document.title = choice.title + ' | SetLife Solutions'
     const plan = find('#plan')
     const work = find('#work')
     if (lead === 'work') work.after(plan)
@@ -265,11 +248,6 @@ function present() {
     task.parentNode.prepend(task)
     document.querySelectorAll('.tasks details').forEach(item => { item.open = item === task })
     setExample(choice.task)
-    find('#studio').hidden = !comparing
-    find('#angle').textContent = choice.name
-    find('#tradeoff').textContent = choice.reason
-    document.querySelectorAll('#evidence p').forEach(item => { item.hidden = item.dataset.for !== lead })
-    select('#leads', Object.keys(options).indexOf(lead))
     daytime = false
     wording()
 }
@@ -277,48 +255,9 @@ function present() {
 bind('.pick-project', index => {
     featured = index
     showProject(featured)
-    find('#view').href = url(false)
-    find('#copy-link').textContent = 'Copy link'
-    find('#copy-feedback').hidden = true
+    updateStudio?.(lead, method)
     history.replaceState(null, '', url(comparing))
 })
-
-if (comparing) {
-    bind('#leads', (index, key) => {
-        if (lead !== key) {
-            lead = key
-            method = options[lead].method
-            present()
-            history.replaceState(null, '', url(true))
-        }
-        window.scrollTo({ top: 0, behavior: 'instant' })
-    })
-    bind('#methods', (index, key) => {
-        method = key
-        wording()
-        history.replaceState(null, '', url(true))
-    })
-    find('#why').addEventListener('click', () => {
-        notes.showModal()
-        notes.scrollTop = 0
-    })
-    find('#close').addEventListener('click', () => notes.close())
-    notes.addEventListener('click', event => {
-        if (event.target === notes) notes.close()
-    })
-    find('#preview-text').addEventListener('click', () => notes.close())
-    find('#copy-link').addEventListener('click', async event => {
-        const button = event.currentTarget
-        const target = url(false)
-        try {
-            await navigator.clipboard.writeText(target)
-            button.textContent = 'Link copied'
-        } catch {
-            find('#copy-feedback').hidden = false
-            find('#copy-feedback').textContent = target
-        }
-    })
-}
 
 present()
 function openAnchor() {
@@ -327,10 +266,34 @@ function openAnchor() {
     if (lead === 'work' && projects.includes(item)) {
         featured = projects.indexOf(item)
         showProject(featured)
-        find('#view').href = url(false)
+        updateStudio?.(lead, method)
         item.scrollIntoView()
     }
 }
 
 window.addEventListener('hashchange', openAnchor)
 openAnchor()
+
+if (comparing) {
+    import('./studio.js').then(({ default: mountStudio }) => {
+        updateStudio = mountStudio({
+            find,
+            bind,
+            select,
+            url,
+            changeLead(key) {
+                if (key === lead) return
+                lead = key
+                method = options[lead].method
+                present()
+                history.replaceState(null, '', url(true))
+            },
+            changeMethod(key) {
+                method = key
+                wording()
+                history.replaceState(null, '', url(true))
+            },
+        })
+        updateStudio(lead, method)
+    })
+}
