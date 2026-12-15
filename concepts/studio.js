@@ -1,11 +1,11 @@
 const directions = {
     handoff: {
         name: 'Handoff',
-        reason: 'An IT lead can check how a second supplier would take over. Write Stuff Books hosts its own copy of the museum website we built for them. The brief makes the handoff tangible, though a single file can’t show how we’d transfer a production database.',
+        reason: 'An IT lead can check how a second supplier would take over. Write Stuff Books hosts its own copy of the museum website we built for them. A single file can’t show how we’d transfer a production database.',
     },
     record: {
         name: 'Record',
-        reason: 'Use this approach for a buyer replacing a vendor. WorkSTEPS shows that we can take responsibility for an existing system over several years. A buyer looking for a government reference will still need one.',
+        reason: 'WorkSTEPS shows that we can take responsibility for an existing system over several years. A buyer looking for a government reference will still need one.',
     },
     scope: {
         name: 'Scope',
