@@ -1,7 +1,7 @@
 const directions = {
     handoff: {
         name: 'Handoff',
-        reason: 'I’d start here. An IT lead can check how a second supplier would take over. Write Stuff Books hosts its own copy of the museum. The brief makes the handoff tangible, though a single file can’t show how we’d transfer a production database.',
+        reason: 'An IT lead can check how a second supplier would take over. Write Stuff Books hosts its own copy of the museum website we built for them. The brief makes the handoff tangible, though a single file can’t show how we’d transfer a production database.',
     },
     record: {
         name: 'Record',
