@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="theme-color" content="#e8e8e6">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+    <title>Software project brief | SetLife Solutions</title>
+    <link rel="icon" href="data:,">
+    <style>
+        * { box-sizing: border-box }
+        html { background: #e8e8e6; color: #171715; font: 100%/1.45 system-ui, sans-serif; scroll-padding-top: 1rem }
+        body { margin: auto; width: min(100% - 2.5rem, 54rem); padding-bottom: 3rem }
+        header, .output, .tools { display: flex; align-items: center; justify-content: space-between; gap: 1rem }
+        header { border-bottom: 1px solid #999991; padding-block: .8rem }
+        header strong { display: flex; align-items: center; gap: .45em; letter-spacing: -.035em }
+        header svg { width: 1em; fill: #e54812 }
+        a, summary { color: inherit; font-weight: 600; text-underline-offset: .25em; cursor: pointer }
+        header a { display: inline-flex; align-items: center; min-height: 44px; font-size: .94rem }
+        h1, h2, p { margin: 0 }
+        h1 { margin-block: .75em .3em; font-size: clamp(2.3rem, 6.5vw, 4.6rem); letter-spacing: -.04em; line-height: 1 }
+        p, li { max-width: 58ch; text-wrap: pretty }
+        .tools { margin-block: 1.8rem .65rem; flex-wrap: wrap; gap: .35rem }
+        .tools label { font-weight: 620 }
+        select { max-width: 100%; min-height: 44px; background: transparent; border: none; border-bottom: 2px solid; border-radius: 0; font: inherit; font-weight: 650; color: inherit }
+        .sheet { background: #fffefa; padding: 0 clamp(1.1rem, 4vw, 2.3rem); border-top: .4rem solid #f9551d }
+        .field { display: grid; grid-template-columns: 28% minmax(0, 1fr); gap: 1.5rem; padding-block: 1.15rem }
+        .field + .field { border-top: 1px solid #cfcec8 }
+        .field label { display: block; align-self: start; font-weight: 680; font-size: 1.05rem; padding-top: .55rem; letter-spacing: -.02em }
+        [hidden] { display: none !important }
+        textarea { display: block; margin: 0; padding: .6rem .72rem; width: 100%; resize: vertical; background: #f4f4f0; border: 1px solid #aaa9a0; color: inherit; font: inherit; border-radius: 0; line-height: 1.38 }
+        textarea:focus { background: #fff }
+        .paper { display: none }
+        .output { margin: 1.2rem 0 .6rem; justify-content: start; flex-wrap: wrap; gap: .5rem }
+        button { min-height: 46px; border: 1px solid; color: inherit; background: transparent; padding: .6rem 1rem; font: 650 1rem/1.2 system-ui, sans-serif; cursor: pointer }
+        button:first-child { background: #171715; color: #fffefa; border-color: #171715 }
+        button:hover { text-decoration: underline; text-underline-offset: .25em }
+        button:disabled { opacity: .65; cursor: default }
+        [role=status] { font-size: .95rem; min-height: 1.6em }
+        #fallback { margin: 1rem 0 }
+        :focus-visible { outline: 3px solid #163fb3; outline-offset: 3px }
+        details { border-block: 1px solid #999991; margin-top: 1.25rem; padding-bottom: .25rem }
+        summary { padding-block: 1.1rem; letter-spacing: -.025em; font-size: 1.15rem }
+        details[open] { padding-bottom: 1.75rem }
+        details h2 { font-size: 1.1rem; margin: 1rem 0 .3rem; letter-spacing: -.02em }
+        ol { margin-block: .45rem; padding-left: 1.45rem }
+        li { margin-top: .6rem }
+        code { font-size: .94em }
+        @media (max-width: 37rem) {
+            .field { display: block; padding: .9rem 0 1.05rem }
+            .field label { padding-top: 0; margin-bottom: .48rem }
+            .output { gap: .45rem }
+            button { padding-inline: .7em; font-size: .95rem; flex: auto }
+            .tools { display: block }
+            .tools label { display: block; font-size: .92rem }
+            select { width: 100% }
+        }
+        @media (max-width: 23rem) {
+            header { font-size: .92rem }
+            header a { font-size: .84rem }
+        }
+        @media print {
+            html { background: white; color: black; font-size: 11pt }
+            body { width: 100%; padding: 0 }
+            header, .output, .tools, details, textarea, .hint, [role=status], #fallback { display: none }
+            .sheet { padding: 0; border-top: 1pt solid }
+            .paper { display: block; white-space: pre-wrap; overflow-wrap: anywhere }
+            h1 { font-size: 24pt; margin-bottom: 1em }
+            .field { display: block; break-inside: avoid; padding-block: 10pt }
+            .field label { padding: 0 0 3pt; font-size: 12pt }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <strong><svg viewBox="0 0 24 32" aria-hidden="true"><path d="M8 0h9L8 16H0zm8 16h8l-8 16H7z"/></svg>SetLife Solutions</strong>
+        <a id="back" href="https://ideas.setlife.solutions/home.html">SetLife home</a>
+    </header>
+    <main>
+        <h1>Project brief</h1>
+        <p class="hint">Start with an example or a blank brief. Your edits stay in this tab. Save a copy before you leave.</p>
+        <noscript>Open this file in a browser with JavaScript enabled to edit a brief.</noscript>
+        <div class="tools">
+            <label for="type">Starting point</label>
+            <select id="type">
+                <option value="search">Search two systems</option>
+                <option value="import">Import a spreadsheet</option>
+                <option value="archive">Publish an archive</option>
+                <option value="blank">Blank brief</option>
+            </select>
+        </div>
+        <div class="sheet"></div>
+        <div class="output">
+            <button id="copy">Copy brief</button>
+            <button id="save">Save text</button>
+            <button id="print">Print / PDF</button>
+        </div>
+        <p role="status"></p>
+        <textarea id="fallback" rows="8" readonly hidden aria-label="Text to copy"></textarea>
+        <details id="guide">
+            <summary>Setup and acceptance tests</summary>
+            <p>Everything needed to run the editor is in this HTML file. You can use it without an account, a server or an internet connection.</p>
+            <h2>Run your own copy</h2>
+            <p>Download the <a href="brief.html" id="source" download="SetLife-brief.html">HTML source</a> and open it in a desktop browser. You can also put the file on your own web server. The file contains the examples. Save your edited brief separately as text or PDF.</p>
+            <h2>Verify the handoff</h2>
+            <ol>
+                <li>Disconnect from the network and open the downloaded file. Select “Import a spreadsheet”. The test should mention uploading the same file twice.</li>
+                <li>Change the project title. Switch to the blank brief and back. The title you entered should still be there.</li>
+                <li>Save the text and open it. Check the title, the test and who takes over. Open the print preview and check that the same changes appear there.</li>
+            </ol>
+            <h2>Maintain the editor</h2>
+            <p>Open a copy of this file in a text editor. Update the examples in <code>templates</code> or the field names in <code>labels</code>. Save the file and repeat the checks above before replacing your copy.</p>
+        </details>
+    </main>
+    <script>
+        const templates = {
+            search: [
+                'Search two systems',
+                'Staff use the same case number to search two separate databases. They need to see the records together.',
+                'Build one read-only search screen. Show the source of each result and flag any system that is unavailable.',
+                'Look up a case number that appears in both systems. Staff should see both records on one screen, each with its source.',
+                'Editing records or moving them into a new database.',
+                'IT provides test access to both databases and a set of sample cases. A supervisor checks the results.',
+                'Our IT team will manage access. Give them setup instructions and a test for each data source.',
+            ],
+            import: [
+                'Import a spreadsheet',
+                'Staff retype rows from a weekly spreadsheet. They need to import new records without duplicating earlier entries.',
+                'Read one agreed file format, check each row and report any missing or invalid values.',
+                'Upload the same file twice. Each valid row should appear once. Staff should see the row number and reason for each rejection.',
+                'Correcting earlier imports or connecting other file formats.',
+                'Operations provides sample files and identifies the column that uniquely identifies each record.',
+                'Our operations lead will handle rejected rows. Give them a sample file, a list of error messages and instructions for retrying.',
+            ],
+            archive: [
+                'Publish an archive',
+                'Readers on phones need to find photographs and see where they appear in a publication.',
+                'Publish one chapter with searchable captions and links between each photo and the relevant passage.',
+                'Search for a name in a photo caption. Open the photo and follow the link to its chapter, all on a phone.',
+                'Scanning originals or clearing publication rights.',
+                'The publisher supplies the chapter text and approved images with captions. An editor will check each link.',
+                'Our publisher will host the release. Deliver the source, a working copy and the instructions for publishing a correction.',
+            ],
+            blank: [],
+        }
+        const labels = ['Project', 'Who needs it and why', 'First release', 'Acceptance test', 'Outside this release', 'What we’ll provide', 'Who takes over']
+        const find = selector => document.querySelector(selector)
+        const type = find('#type')
+        const notice = find('[role=status]')
+        const fallback = find('#fallback')
+        const example = new URLSearchParams(location.search).get('project')
+        type.value = Object.hasOwn(templates, example) ? example : 'search'
+        if (location.protocol === 'file:') {
+            find('#source').href = location.pathname.split('/').pop()
+        } else {
+            find('#back').href = example ? 'home.html?lead=scope&job=' + type.value : 'home.html#inside'
+        }
+        function checkGuide() {
+            if (location.hash !== '#guide') return
+            find('#guide').open = true
+            find('#guide').scrollIntoView()
+        }
+        window.addEventListener('hashchange', checkGuide)
+
+        function fit(field) {
+            field.style.height = 'auto'
+            field.style.height = (field.scrollHeight + 3) + 'px'
+        }
+        const drafts = {}
+        const fields = labels.map((name, index) => {
+            const item = document.createElement('div')
+            item.className = 'field'
+            const label = document.createElement('label')
+            const input = document.createElement('textarea')
+            const paper = document.createElement('span')
+            input.rows = index ? 2 : 1
+            input.id = 'field-' + index
+            input.autocomplete = 'off'
+            label.htmlFor = input.id
+            label.textContent = name
+            paper.className = 'paper'
+            item.append(label, input, paper)
+            find('.sheet').append(item)
+            input.addEventListener('input', () => {
+                drafts[type.value][index] = input.value
+                paper.textContent = input.value
+                fit(input)
+                update()
+            })
+            return input
+        })
+        function update() {
+            const empty = fields.every(field => !field.value.trim())
+            document.querySelectorAll('.output button').forEach(button => { button.disabled = empty })
+            notice.textContent = ''
+            fallback.hidden = true
+        }
+        function load() {
+            const draft = drafts[type.value] ??= [...templates[type.value]]
+            fields.forEach((field, i) => {
+                field.value = draft[i] || ''
+                field.nextElementSibling.textContent = field.value
+                fit(field)
+            })
+            update()
+        }
+        function brief() {
+            return fields.map((field, index) => labels[index] + '\n' + field.value.trim()).join('\n\n') + '\n'
+        }
+
+        type.addEventListener('change', load)
+        window.addEventListener('resize', () => fields.forEach(fit))
+        find('#copy').addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(brief())
+                notice.textContent = 'Brief copied.'
+            } catch {
+                fallback.hidden = false
+                fallback.value = brief()
+                fallback.focus()
+                fallback.select()
+                notice.textContent = 'Copy the selected text below.'
+            }
+        })
+        find('#save').addEventListener('click', () => {
+            const link = document.createElement('a')
+            link.href = URL.createObjectURL(new Blob([brief()], { type: 'text/plain;charset=utf-8' }))
+            link.download = 'project-brief.txt'
+            document.body.append(link)
+            link.click()
+            link.remove()
+            setTimeout(() => URL.revokeObjectURL(link.href), 60000)
+        })
+        find('#print').addEventListener('click', () => window.print())
+        load()
+        checkGuide()
+    </script>
+</body>
+</html>
