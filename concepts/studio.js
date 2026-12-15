@@ -67,8 +67,8 @@ export default function mountStudio({ find, bind, select, url, changeLead, chang
     const notes = find('#notes')
     document.title = 'Compare homepages | SetLife Solutions'
     bind('#leads', (index, key) => {
-        window.scrollTo({ top: 0, behavior: 'instant' })
         changeLead(key)
+        requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: 'instant' }))
     })
     bind('#methods', (index, key) => changeMethod(key))
     find('#why').addEventListener('click', () => {

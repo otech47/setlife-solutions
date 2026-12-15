@@ -162,6 +162,7 @@ job.addEventListener('change', () => {
     history.replaceState(null, '', url(comparing))
     updateStudio?.(lead, method)
 })
+previewJob()
 window.addEventListener('pageshow', previewJob)
 
 function countTime() {
